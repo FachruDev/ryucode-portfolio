@@ -1,46 +1,48 @@
 # ryucode
 
-Portfolio dan jurnal pribadi. Arah desainnya ada di [DESIGN.md](DESIGN.md).
+Portfolio dan jurnal pribadi dengan CMS sendiri. Arah desain: [DESIGN.md](DESIGN.md). Token dan halaman referensi: `lib/design/tokens.ts` dan `/sistem-desain`. Audit keamanan: [docs/security](docs/security).
 
-## Menjalankan
+## Menjalankan secara lokal
 
 ```bash
 bun install
-bun run dev      # http://localhost:3000
-bun run build    # build produksi
-bun run start    # menjalankan hasil build
+cp .env.example .env.local   # isi nilainya; .env.local menimpa .env
+bun run dev                  # http://localhost:3000
 ```
 
-## Mengisi data diri
+Gunakan branch Neon terpisah (misalnya `dev`) untuk `DATABASE_URL` dan `AWS_ENDPOINT_URL_S3` di `.env.local`, supaya data uji tidak masuk ke produksi.
 
-Buka `lib/site.ts`. Ganti teks dalam [kurung siku]. Email dan tautan yang dibiarkan kosong tidak ditampilkan, jadi tidak ada tautan mati.
+## Database
 
-## Menulis catatan jurnal
-
-Satu catatan = satu file di `content/jurnal/`. Nama file menjadi alamatnya: `buku-baru.mdx` tampil di `/jurnal/buku-baru`.
-
-```mdx
-export const meta = {
-  title: "Setelah membaca Judul Buku",
-  kind: "dibaca",          // dikerjakan | dibaca | kutipan | pendapat
-  date: "2026-12-01",      // atau null selama masih draf
-  color: "#2E86AB",        // warna catatan; seluruh halaman ikut warna ini
-  cover: "lengkung",       // matahari | lengkung | garis | terbit | titik | blok | cincin
-  excerpt: "Satu kalimat ringkasan.",
-  desk: 2,                 // opsional: posisi di meja beranda, 1 sampai 8
-  source: "Nama Penulis",  // opsional, untuk bacaan dan kutipan
-  // project: { name, year, role, stack }  // opsional, untuk catatan "dikerjakan"
-};
-
-Isi catatan ditulis dengan Markdown biasa.
-
-## Konteks
-
-Paragraf...
-
-> Kalimat yang ingin diingat tampil sebagai kutipan besar.
+```bash
+bun run db:generate                                        # setelah mengubah lib/db/schema.ts
+MIGRATION_DATABASE_URL="postgresql://..." bun run db:migrate   # selalu sebut target secara eksplisit
+bun run db:seed                                            # impor catatan contoh dari scripts/seed/jurnal
+bun run admin:create                                       # buat akun CMS (satu pemilik, pendaftaran publik mati)
 ```
 
-Kalau ada isian `meta` yang salah, build berhenti dan menyebut file serta isian yang perlu diperbaiki.
+Skrip `db:seed` dan `admin:create` menampilkan host database tujuan dan meminta konfirmasi sebelum menulis.
 
-File `content/jurnal/contoh-*.mdx` adalah contoh berlabel. Ganti isinya atau hapus.
+## Menulis
+
+Buka `/admin`, masuk, lalu:
+
+- **Catatan**: judul, jenis (dikerjakan, dibaca, kutipan, pendapat), status draf atau terbit, tanggal, warna, pola sampul atau foto sampul, posisi di meja beranda (slot 1 sampai 8), ringkasan, dan isi dalam Markdown. Gambar bisa disisipkan langsung ke isi.
+- **Pengaturan**: nama, peran, kota, fokus, perkenalan, email publik, tautan footer, warna dan foto potret, dan daftar "yang membentuk saya".
+
+Perubahan tampil di situs segera setelah disimpan, tanpa deploy ulang.
+
+## Struktur
+
+```
+app/(site)/        halaman publik: beranda (meja), jurnal (rak), catatan, tentang, sistem-desain
+app/admin/         CMS: masuk, catatan, pengaturan
+components/        covers/ (sampul SVG), journal/ (meja, rak, markdown), site/, admin/
+lib/db/            skema Drizzle dan klien Neon
+lib/auth/          Better Auth: server, klien, requireAdmin()
+lib/journal/       tipe, query ber-cache, validasi zod
+lib/cms/           server action CMS
+lib/storage/       Neon Object Storage (S3)
+lib/design/        token sistem desain
+scripts/           seed dan pembuatan admin
+```

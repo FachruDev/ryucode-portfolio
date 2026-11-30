@@ -1,0 +1,447 @@
+/* CMS: the same tokens as the site, quieter. Scoped under .cms. */
+.cms {
+  min-height: 100vh;
+  font-size: 15px;
+}
+.cms-shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.cms-side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 16px;
+  border-right: 1px solid var(--line);
+}
+.cms-brand {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  padding: 6px 10px 18px;
+}
+.cms-nav a,
+.cms-side .cms-plain {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+.cms-nav a:hover,
+.cms-side .cms-plain:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.cms-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--base);
+}
+.cms-side-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cms-plain {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.cms-main {
+  min-width: 0;
+  padding: 32px clamp(20px, 4vw, 56px) 80px;
+}
+.cms-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.cms-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+/* Forms */
+.cms-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 32px;
+  align-items: start;
+}
+.cms-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cms-aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cms-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--base) 70%, transparent);
+}
+.cms-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cms-field > label,
+.cms-legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+.cms-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.cms-error {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.cms-error::before {
+  content: "Perlu diperbaiki: ";
+  font-weight: 400;
+  color: var(--muted);
+}
+.cms input[type="text"],
+.cms input[type="email"],
+.cms input[type="password"],
+.cms input[type="date"],
+.cms input[type="url"],
+.cms select,
+.cms textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base);
+  color: var(--ink);
+  font: inherit;
+}
+.cms textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.cms .cms-body {
+  min-height: 460px;
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+}
+.cms input:focus-visible,
+.cms select:focus-visible,
+.cms textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.cms [aria-invalid="true"] {
+  border-color: var(--ink);
+  border-width: 2px;
+}
+.cms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.cms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+.cms-btn:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.cms-btn.primary {
+  background: var(--ink);
+  color: var(--base);
+}
+.cms-btn.primary:hover {
+  opacity: 0.88;
+}
+.cms-btn:active {
+  transform: scale(0.98);
+}
+.cms-btn:disabled {
+  opacity: 0.45;
+}
+.cms-btn.quiet {
+  border-color: var(--line);
+}
+.cms-status {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+.cms-status[data-ok="true"]::before {
+  content: "Berhasil: ";
+  color: var(--muted);
+  font-weight: 400;
+}
+.cms-status[data-ok="false"]::before {
+  content: "Belum tersimpan: ";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Entry list */
+.cms-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.cms-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cms-item a {
+  display: contents;
+}
+.cms-thumb {
+  width: 56px;
+  aspect-ratio: 3 / 4;
+}
+.cms-item-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cms-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 4px;
+}
+.cms-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.cms-pill[data-status="terbit"] {
+  background: var(--ink);
+  color: var(--base);
+  border-color: var(--ink);
+}
+
+/* Cover picker */
+.cms-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.cms-cover-option {
+  position: relative;
+  display: block;
+}
+.cms-cover-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+.cms-cover-art {
+  aspect-ratio: 3 / 4;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s;
+}
+.cms-cover-option input:checked + .cms-cover-art,
+.cms-cover-option input:focus-visible + .cms-cover-art {
+  outline-color: var(--ink);
+}
+.cms-cover-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+.cms-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cms-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  padding: 0;
+}
+.cms-swatch[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--base) inset;
+}
+.cms-color-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px;
+}
+.cms input[type="color"] {
+  width: 48px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base);
+}
+.cms-preview {
+  aspect-ratio: 4 / 3;
+}
+.cms-tabs {
+  display: flex;
+  gap: 6px;
+}
+.cms-tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--base);
+}
+.cms-rendered {
+  min-height: 460px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.cms-repeat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cms-repeat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+.cms-repeat-row.wide {
+  grid-template-columns: 90px minmax(0, 1.6fr) 48px 110px minmax(0, 1fr) auto;
+}
+
+/* The CSS reset zeroes margins, which would pin modal dialogs to the top-left corner. */
+.cms dialog {
+  margin: auto;
+  border: 1px solid var(--line);
+}
+.cms dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.cms-who {
+  padding: 0 12px 6px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Login */
+.cms-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.cms-login form {
+  width: min(100%, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .cms-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+  }
+  .cms-brand {
+    padding: 0 8px 0 0;
+  }
+  .cms-nav {
+    display: flex;
+    gap: 4px;
+  }
+  .cms-side-foot {
+    margin-top: 0;
+    margin-left: auto;
+    flex-direction: row;
+  }
+  .cms-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-aside {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .cms-row,
+  .cms-repeat-row,
+  .cms-repeat-row.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-side-foot {
+    margin-left: 0;
+  }
+}

@@ -195,88 +195,7 @@ label[for] {
   transform: translateX(4px);
 }
 
-/* Covers: placeholder art drawn from one color. The component sets `color` and
-   `background-color` to the entry color; every shape derives from currentColor. */
-.cover {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: currentColor;
-}
-.cover::before,
-.cover::after {
-  content: "";
-  position: absolute;
-}
-.cover--matahari::after {
-  width: 52%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in oklab, currentColor 45%, #fff);
-  right: 10%;
-  top: 12%;
-}
-.cover--matahari::before {
-  inset: auto 0 0 0;
-  height: 32%;
-  background: color-mix(in oklab, currentColor 60%, #000);
-}
-.cover--lengkung::after {
-  left: 18%;
-  right: 18%;
-  bottom: 0;
-  height: 62%;
-  border-radius: 999px 999px 0 0;
-  background: color-mix(in oklab, currentColor 45%, #fff);
-}
-.cover--lengkung::before {
-  left: 34%;
-  right: 34%;
-  bottom: 0;
-  height: 34%;
-  border-radius: 999px 999px 0 0;
-  background: color-mix(in oklab, currentColor 60%, #000);
-  z-index: 1;
-}
-.cover--garis {
-  background-image: repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in oklab, currentColor 55%, #000) 22px 30px);
-}
-.cover--terbit::after {
-  width: 84%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in oklab, currentColor 58%, #000);
-  left: 8%;
-  top: 52%;
-}
-.cover--titik {
-  background-image: radial-gradient(color-mix(in oklab, currentColor 55%, #000) 22%, transparent 25%);
-  background-size: 22px 22px;
-}
-.cover--blok::after {
-  left: 12%;
-  top: 14%;
-  width: 48%;
-  height: 52%;
-  background: color-mix(in oklab, currentColor 45%, #fff);
-}
-.cover--blok::before {
-  left: 38%;
-  top: 40%;
-  width: 48%;
-  height: 46%;
-  background: color-mix(in oklab, currentColor 60%, #000);
-  z-index: 1;
-}
-.cover--cincin::after {
-  width: 58%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 16px solid color-mix(in oklab, currentColor 45%, #fff);
-  left: 21%;
-  top: 16%;
-  box-sizing: border-box;
-}
+/* Labels laid over cover art (art itself: components/covers). */
 .cover-chip {
   position: absolute;
   z-index: 2;
@@ -296,6 +215,22 @@ label[for] {
   font-size: clamp(24px, 2.2vw, 32px);
   line-height: 1.05;
   font-style: italic;
+}
+
+/* Images inside journal text (rendered by components/journal/Markdown). */
+.md-figure {
+  display: block;
+  margin: 40px 0;
+}
+.md-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.md-caption {
+  display: block;
+  margin-top: 10px;
 }
 
 /* Footer */

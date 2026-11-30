@@ -1,0 +1,213 @@
+"use client";
+
+import { startTransition, useActionState, useState } from "react";
+import { Cover } from "@/components/covers/Cover";
+import { saveEntry } from "@/lib/cms/entry-actions";
+import { initialFormState } from "@/lib/cms/form-state";
+import { DESK_SLOTS, KINDS, STATUSES, type CoverPattern, type Kind, type ProjectFacts, type Status } from "@/lib/journal/types";
+import { BodyEditor } from "./BodyEditor";
+import { ColorField } from "./ColorField";
+import { CoverPicker } from "./CoverPicker";
+import { ImageUpload } from "./ImageUpload";
+
+export type EntryFormValues = {
+  id: string;
+  title: string;
+  slug: string;
+  kind: Kind;
+  status: Status;
+  date: string;
+  color: string;
+  cover: CoverPattern;
+  coverImage: string;
+  excerpt: string;
+  body: string;
+  desk: string;
+  source: string;
+  project: ProjectFacts | null;
+};
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+export function EntryForm({ initial }: { initial: EntryFormValues }) {
+  const [state, action, pending] = useActionState(saveEntry, initialFormState);
+  const [title, setTitle] = useState(initial.title);
+  const [slug, setSlug] = useState(initial.slug);
+  const [slugTouched, setSlugTouched] = useState(Boolean(initial.id));
+  const [kind, setKind] = useState<Kind>(initial.kind);
+  const [color, setColor] = useState(initial.color);
+  const [cover, setCover] = useState<CoverPattern>(initial.cover);
+  const [coverImage, setCoverImage] = useState(initial.coverImage);
+  const errors = state.errors ?? {};
+
+  return (
+    <form
+      className="cms-form"
+      noValidate
+      onSubmit={(event) => {
+        // Dispatching ourselves keeps the fields as typed; a plain form action would reset them.
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        startTransition(() => action(data));
+      }}
+    >
+      <input type="hidden" name="id" value={initial.id} />
+      <input type="hidden" name="coverImage" value={coverImage} />
+
+      <div className="cms-panel">
+        <div className="cms-field">
+          <label htmlFor="title">Judul</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            value={title}
+            aria-invalid={!!errors.title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (!slugTouched) setSlug(slugify(e.target.value));
+            }}
+          />
+          {errors.title && <p className="cms-error">{errors.title}</p>}
+        </div>
+
+        <div className="cms-row">
+          <div className="cms-field">
+            <label htmlFor="slug">Alamat</label>
+            <input
+              id="slug"
+              name="slug"
+              type="text"
+              value={slug}
+              aria-invalid={!!errors.slug}
+              aria-describedby="slug-hint"
+              spellCheck={false}
+              onChange={(e) => {
+                setSlugTouched(true);
+                setSlug(e.target.value);
+              }}
+            />
+            <p id="slug-hint" className="cms-hint">
+              /jurnal/{slug || "..."}
+            </p>
+            {errors.slug && <p className="cms-error">{errors.slug}</p>}
+          </div>
+          <div className="cms-field">
+            <label htmlFor="kind">Jenis</label>
+            <select id="kind" name="kind" value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
+              {Object.entries(KINDS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="cms-field">
+          <label htmlFor="excerpt">Ringkasan</label>
+          <textarea id="excerpt" name="excerpt" defaultValue={initial.excerpt} rows={3} style={{ minHeight: 88 }} aria-invalid={!!errors.excerpt} />
+          <p className="cms-hint">Satu atau dua kalimat. Tampil di rak dan di atas isi catatan.</p>
+          {errors.excerpt && <p className="cms-error">{errors.excerpt}</p>}
+        </div>
+
+        <BodyEditor name="body" defaultValue={initial.body} error={errors.body} />
+
+        {(kind === "dibaca" || kind === "kutipan") && (
+          <div className="cms-field">
+            <label htmlFor="source">{kind === "kutipan" ? "Sumber kutipan" : "Penulis atau sumber"}</label>
+            <input id="source" name="source" type="text" defaultValue={initial.source} />
+          </div>
+        )}
+
+        {kind === "dikerjakan" && (
+          <fieldset className="cms-card" style={{ margin: 0 }}>
+            <legend className="cms-legend">Data proyek</legend>
+            <div className="cms-row">
+              {(
+                [
+                  ["projectName", "Nama proyek", initial.project?.name],
+                  ["projectYear", "Tahun", initial.project?.year],
+                  ["projectRole", "Peran", initial.project?.role],
+                  ["projectStack", "Teknologi", initial.project?.stack],
+                ] as const
+              ).map(([name, label, value]) => (
+                <div className="cms-field" key={name}>
+                  <label htmlFor={name}>{label}</label>
+                  <input id={name} name={name} type="text" defaultValue={value ?? ""} />
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
+
+      <div className="cms-aside">
+        <div className="cms-card cms-panel">
+          <div className="cms-row">
+            <div className="cms-field">
+              <label htmlFor="status">Status</label>
+              <select id="status" name="status" defaultValue={initial.status}>
+                {Object.entries(STATUSES).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="cms-field">
+              <label htmlFor="date">Tanggal</label>
+              <input id="date" name="date" type="date" defaultValue={initial.date} aria-invalid={!!errors.date} />
+            </div>
+          </div>
+          <div className="cms-field">
+            <label htmlFor="desk">Posisi di meja beranda</label>
+            <select id="desk" name="desk" defaultValue={initial.desk} aria-describedby="desk-hint">
+              <option value="">Tidak di meja</option>
+              {DESK_SLOTS.map((slot) => (
+                <option key={slot} value={slot}>
+                  Slot {slot}
+                  {slot === 1 ? " (paling besar)" : ""}
+                </option>
+              ))}
+            </select>
+            <p id="desk-hint" className="cms-hint">
+              Benda yang sudah ada di slot itu akan turun dari meja.
+            </p>
+          </div>
+          {state.message && (
+            <p className="cms-status" data-ok={state.ok} role="status">
+              {state.message}
+            </p>
+          )}
+          <button type="submit" className="cms-btn primary" disabled={pending}>
+            {pending ? "Menyimpan..." : "Simpan"}
+          </button>
+        </div>
+
+        <div className="cms-card cms-panel">
+          <div data-wake="">
+            <Cover color={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#8A8A85"} pattern={cover} image={coverImage || null} className="cms-preview" />
+          </div>
+          <ColorField name="color" label="Warna catatan" value={color} onChange={setColor} error={errors.color} />
+          <CoverPicker name="cover" color={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#8A8A85"} value={cover} onChange={setCover} />
+          <ImageUpload label="Foto sampul (opsional)" onUploaded={(result) => setCoverImage(result.url)} />
+          {coverImage && (
+            <button type="button" className="cms-btn quiet" onClick={() => setCoverImage("")}>
+              Pakai pola, hapus foto sampul
+            </button>
+          )}
+          {errors.coverImage && <p className="cms-error">{errors.coverImage}</p>}
+        </div>
+      </div>
+    </form>
+  );
+}

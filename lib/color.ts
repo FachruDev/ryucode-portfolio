@@ -22,6 +22,17 @@ export function inkOn(hex: string) {
   return contrast(hex, INK_DARK) >= contrast(hex, INK_LIGHT) ? INK_DARK : INK_LIGHT;
 }
 
+/** sRGB mix, the same math the browser uses for `color-mix(in srgb, ...)`. */
+export function mixHex(color: string, other: string, amountOfColor: number) {
+  const parse = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const a = parse(color);
+  const b = parse(other);
+  return `#${a.map((v, i) => Math.round(v * amountOfColor + b[i] * (1 - amountOfColor)).toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function isHexColor(value: unknown): value is string {
   return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value);
 }

@@ -1,0 +1,41 @@
+.mark {
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  font-size: clamp(88px, 19vw, 280px);
+  line-height: 0.78;
+  letter-spacing: -0.075em;
+  font-weight: 800;
+  user-select: none;
+}
+.letter {
+  display: inline-block;
+  transition:
+    translate 0.45s var(--ease),
+    rotate 0.5s var(--ease),
+    color 0.3s ease;
+}
+.letter:hover {
+  translate: 0 -0.1em;
+  color: color-mix(in srgb, var(--tint) 70%, var(--ink));
+}
+.letter:has(+ .letter:hover) {
+  transform-origin: 100% 100%;
+  rotate: -3deg;
+}
+.letter:hover + .letter {
+  transform-origin: 0 100%;
+  rotate: 3deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transition: color 0.3s ease;
+  }
+  .letter:hover,
+  .letter:has(+ .letter:hover),
+  .letter:hover + .letter {
+    translate: none;
+    rotate: none;
+  }
+}

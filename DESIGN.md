@@ -21,6 +21,22 @@ Design read: portfolio pribadi dan jurnal untuk pembaca yang datang untuk meliha
 | Gerak: latar 600 ms, angkat 400 ms, sampul jadi halaman 550 ms | Gerak hanya muncul karena aksi pengunjung. Satu kurva untuk semuanya: `cubic-bezier(.3, .7, .2, 1)`. |
 | Tidak dipakai: parallax, loop tanpa akhir, kursor kustom | Tidak ada yang bergerak tanpa diminta. Semua gerak berhenti saat perangkat meminta gerak dikurangi. |
 
+## Benda yang bereaksi
+
+Sebagian besar situs bekerja seperti rak: benda bereaksi saat disentuh, seperti benda sungguhan.
+
+| Benda | Reaksi | Alasan |
+|---|---|---|
+| Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
+| Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser; tetangga condong 2.5° | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
+| Potret dan sampul catatan | Lapisan bergeser beberapa piksel mengikuti kursor (`PointerTilt`) | Satu titik fokus per halaman yang terasa bisa disentuh. |
+| Wordmark di footer | Huruf yang ditunjuk terangkat, tetangganya condong | Mengulang motif rak di bagian paling bawah setiap halaman. |
+| CMS | Pilihan pola dan pratinjau sampul ikut bergerak saat disentuh | Penulis melihat benda yang sama dengan yang dilihat pembaca. |
+
+Semua reaksi butuh aksi (hover, fokus, gulir, klik) dan berhenti saat perangkat meminta gerak dikurangi.
+
+Sistem desain lengkap (token, buku merek, komponen) juga ada sebagai Artifact Design System "Bunglon" di claude.ai.
+
 ## Di layar sentuh
 
 Tidak ada hover, jadi benda yang paling dekat ke tengah layar menentukan warna, dan keterangannya menempel di bawah layar sebagai pil. Rak bisa digeser ke samping; ketuk untuk menarik benda keluar.
