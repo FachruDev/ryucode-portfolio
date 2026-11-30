@@ -1,0 +1,201 @@
+.wrap {
+  position: relative;
+}
+
+/* Desktop: a hand-placed desk on a 12-column grid. Slot numbers come from `meta.desk`. */
+.desk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 64px;
+  gap: 16px;
+}
+.s1 { grid-column: 1 / span 6; grid-row: 1 / span 6; }
+.s2 { grid-column: 7 / span 3; grid-row: 1 / span 6; }
+.s3 { grid-column: 10 / span 3; grid-row: 1 / span 3; }
+.s4 { grid-column: 10 / span 3; grid-row: 4 / span 3; }
+.s5 { grid-column: 1 / span 4; grid-row: 7 / span 5; }
+.s6 { grid-column: 5 / span 4; grid-row: 7 / span 3; }
+.s7 { grid-column: 5 / span 4; grid-row: 10 / span 2; }
+.s8 { grid-column: 9 / span 4; grid-row: 7 / span 5; }
+
+.tile {
+  min-width: 0;
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+.link {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  transition: transform 0.4s var(--ease);
+}
+.link:hover,
+.link:focus-visible {
+  transform: translateY(-8px) scale(1.012);
+}
+.link:active {
+  transform: translateY(-4px) scale(0.99);
+}
+.cover {
+  height: 100%;
+}
+.focus .tile:not(.on) {
+  opacity: 0.42;
+  filter: saturate(0.55);
+}
+
+/* Titles live in the caption bar on wide screens and under each cover on phones. */
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  min-height: 96px;
+  box-sizing: border-box;
+  margin-top: 28px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transition: background-color 0.5s ease;
+}
+.capText p {
+  margin: 0;
+}
+.capTitle {
+  margin-top: 4px !important;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* Tablet: same objects, a looser 6-column arrangement. */
+@media (max-width: 1099px) {
+  .desk {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+  }
+  .s1 { grid-column: 1 / -1; grid-row: span 5; }
+  .s2 { grid-column: span 3; grid-row: span 5; }
+  .s3 { grid-column: span 3; grid-row: span 3; }
+  .s4 { grid-column: span 3; grid-row: span 2; }
+  .s5 { grid-column: span 3; grid-row: span 4; }
+  .s6 { grid-column: span 3; grid-row: span 4; }
+  .s7 { grid-column: span 3; grid-row: span 3; }
+  .s8 { grid-column: span 3; grid-row: span 3; }
+}
+
+/* Phone: a single column you scroll through. The item in the middle sets the color,
+   and the caption becomes a pill that sticks to the bottom while the desk is on screen. */
+@media (max-width: 699px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 28px;
+  }
+  .desk > li {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .cover {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .link:hover,
+  .link:focus-visible {
+    transform: none;
+  }
+  .focus .tile:not(.on) {
+    opacity: 0.6;
+    filter: none;
+  }
+  .title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    display: block;
+    margin-top: 12px;
+    font-size: 21px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .titleQuote {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    margin: 0;
+  }
+  .cap {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 60px;
+    margin-top: 24px;
+    padding: 6px 6px 6px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--base);
+  }
+  .capText .mono {
+    font-size: 11px;
+  }
+  .capTitle {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .open {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--base);
+  }
+  .openLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .link,
+  .swatch {
+    transition: none;
+  }
+  .link:hover,
+  .link:focus-visible,
+  .link:active {
+    transform: none;
+  }
+}

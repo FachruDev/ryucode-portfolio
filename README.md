@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ryucode
 
-## Getting Started
+Portfolio dan jurnal pribadi. Arah desainnya ada di [DESIGN.md](DESIGN.md).
 
-First, run the development server:
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev      # http://localhost:3000
+bun run build    # build produksi
+bun run start    # menjalankan hasil build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mengisi data diri
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Buka `lib/site.ts`. Ganti teks dalam [kurung siku]. Email dan tautan yang dibiarkan kosong tidak ditampilkan, jadi tidak ada tautan mati.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Menulis catatan jurnal
 
-## Learn More
+Satu catatan = satu file di `content/jurnal/`. Nama file menjadi alamatnya: `buku-baru.mdx` tampil di `/jurnal/buku-baru`.
 
-To learn more about Next.js, take a look at the following resources:
+```mdx
+export const meta = {
+  title: "Setelah membaca Judul Buku",
+  kind: "dibaca",          // dikerjakan | dibaca | kutipan | pendapat
+  date: "2026-12-01",      // atau null selama masih draf
+  color: "#2E86AB",        // warna catatan; seluruh halaman ikut warna ini
+  cover: "lengkung",       // matahari | lengkung | garis | terbit | titik | blok | cincin
+  excerpt: "Satu kalimat ringkasan.",
+  desk: 2,                 // opsional: posisi di meja beranda, 1 sampai 8
+  source: "Nama Penulis",  // opsional, untuk bacaan dan kutipan
+  // project: { name, year, role, stack }  // opsional, untuk catatan "dikerjakan"
+};
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Isi catatan ditulis dengan Markdown biasa.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Konteks
 
-## Deploy on Vercel
+Paragraf...
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Kalimat yang ingin diingat tampil sebagai kutipan besar.
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kalau ada isian `meta` yang salah, build berhenti dan menyebut file serta isian yang perlu diperbaiki.
+
+File `content/jurnal/contoh-*.mdx` adalah contoh berlabel. Ganti isinya atau hapus.

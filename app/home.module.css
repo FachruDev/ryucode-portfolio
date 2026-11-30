@@ -1,0 +1,128 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 48px;
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+.hero p {
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.6;
+}
+.title {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+}
+.name {
+  white-space: nowrap;
+}
+.hintTouch {
+  display: none;
+}
+@media (hover: none) {
+  .hintPointer {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+
+.latest {
+  padding-top: clamp(80px, 10vw, 120px);
+}
+.latestHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 28px;
+}
+.h2 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.card {
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.4s var(--ease);
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+}
+.strip:has(.card:hover) .card:not(:hover) {
+  opacity: 0.5;
+}
+.card:active {
+  transform: translateY(-2px);
+}
+.stripCover {
+  aspect-ratio: 4 / 3;
+}
+.cardDate {
+  display: block;
+  margin-top: 16px;
+}
+.cardTitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 48px 0;
+  border-block: 1px solid var(--line);
+}
+.emptyTitle {
+  margin: 0 0 20px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 899px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cardTitle {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-visible,
+  .card:active {
+    transform: none;
+  }
+}
