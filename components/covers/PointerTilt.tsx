@@ -3,8 +3,9 @@
 import { useRef, type ReactNode } from "react";
 
 /**
- * Wakes the cover art inside on hover and lets it drift a few pixels toward the pointer.
- * Mouse and pen only; touch keeps the art still. Writes CSS variables to avoid re-renders.
+ * Wakes the cover art inside on hover and lets its layers drift a few pixels toward the pointer,
+ * deeper layers further. Mouse and pen only; touch keeps the art still. Writes CSS variables to
+ * avoid re-renders; the CSS transition eases the drift back to rest when the pointer leaves.
  */
 export function PointerTilt({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);

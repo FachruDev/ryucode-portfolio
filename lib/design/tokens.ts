@@ -53,11 +53,11 @@ export const radii = [
 ] as const;
 
 export const coverMotions = {
-  matahari: "Matahari naik, sinar muncul, tanah turun",
-  lengkung: "Pintu membesar, lengkung terangkat",
-  garis: "Garis bergeser satu langkah",
-  terbit: "Bulatan terbit naik",
-  titik: "Titik melayang diagonal",
-  blok: "Dua blok saling menjauh",
-  cincin: "Cincin berputar, titik tengah muncul",
+  matahari: "Matahari naik, sinar berputar masuk, tanah turun",
+  lengkung: "Pintu berayun terbuka, lampu di dalam menyala",
+  garis: "Garis bergeser naik dan turun bergantian",
+  terbit: "Bulatan naik, lingkar cahaya muncul",
+  titik: "Titik membesar dari tengah, seperti riak",
+  blok: "Dua blok menjauh, kotak garis muncul",
+  cincin: "Cincin berputar dan menutup, titik tengah muncul",
 } as const;

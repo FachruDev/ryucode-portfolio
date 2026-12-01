@@ -1,0 +1,47 @@
+[
+  {
+    "target": "entry:portfolio-kedelapan",
+    "src": "https://cdn.stocksnap.io/img-thumbs/960w/KO0EB5EZ7E.jpg",
+    "page": "https://stocksnap.io/photo/top-workspace-KO0EB5EZ7E",
+    "creator": "Design by Matt",
+    "license": "CC0 1.0",
+    "alt": "Meja kayu dilihat dari atas: laptop, ponsel, dan lensa kamera",
+    "color": "#B59E7E"
+  },
+  {
+    "target": "entry:contoh-buku",
+    "src": "https://cdn.stocksnap.io/img-thumbs/960w/MSNQMQOC7W.jpg",
+    "page": "https://stocksnap.io/photo/book-reading-MSNQMQOC7W",
+    "creator": "Alexander Solodukhin",
+    "license": "CC0 1.0",
+    "alt": "Perempuan berbaju merah membaca buku di meja kafe",
+    "color": "#A8473B"
+  },
+  {
+    "target": "entry:contoh-proyek-kedua",
+    "src": "https://cdn.stocksnap.io/img-thumbs/960w/O6ZKFPOHXN.jpg",
+    "page": "https://stocksnap.io/photo/buildings-architecture-O6ZKFPOHXN",
+    "creator": "Matthew Henry",
+    "license": "CC0 1.0",
+    "alt": "Gedung-gedung tinggi menghilang ke dalam kabut, dilihat dari bawah",
+    "color": "#6F7F8C"
+  },
+  {
+    "target": "entry:contoh-artikel",
+    "src": "https://cdn.stocksnap.io/img-thumbs/960w/OJXHDWMWV9.jpg",
+    "page": "https://stocksnap.io/photo/news-newspaper-OJXHDWMWV9",
+    "creator": "Wilfred Iven",
+    "license": "CC0 1.0",
+    "alt": "Tangan memegang ponsel berisi berita di samping laptop dan kopi",
+    "color": "#C9A66B"
+  },
+  {
+    "target": "portrait",
+    "src": "https://cdn.stocksnap.io/img-thumbs/960w/EZZSLOHXVG.jpg",
+    "page": "https://stocksnap.io/photo/man-hiking-EZZSLOHXVG",
+    "creator": "Matt Bango",
+    "license": "CC0 1.0",
+    "alt": "Pendaki berjalan di jalur bukit di bawah langit biru",
+    "color": "#5E8FB8"
+  }
+]

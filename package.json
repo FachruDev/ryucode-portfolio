@@ -10,6 +10,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "bun scripts/import-mdx.ts",
+    "db:seed-images": "bun scripts/seed-images.ts",
     "admin:create": "bun scripts/create-admin.ts"
   },
   "dependencies": {

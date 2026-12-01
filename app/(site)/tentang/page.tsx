@@ -24,7 +24,7 @@ export default async function AboutPage() {
 
         <section className={cx("wrap", styles.split)}>
           <PointerTilt className={cx("rise", styles.portraitWrap)}>
-            <Cover color={settings.portraitColor} pattern="lengkung" image={settings.portraitImage} className={styles.portrait}>
+            <Cover color={settings.portraitColor} pattern="lengkung" image={settings.portraitImage} className={styles.portrait} eager>
               {!settings.portraitImage && <span className="cover-chip mono">[Foto potret, tegak]</span>}
             </Cover>
           </PointerTilt>

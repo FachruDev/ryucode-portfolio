@@ -72,13 +72,14 @@
     filter 0.4s ease;
 }
 /* Neighbours lean away from the pulled-out object, like books on a real shelf. */
+/* The tilt stays under the 6px gap at the top, so a leaning spine never covers the next one. */
 .slot:has(+ .slot .on) .spine {
   transform-origin: 100% 100%;
-  rotate: -2.5deg;
+  rotate: -1deg;
 }
 .slot:has(.on) + .slot .spine {
   transform-origin: 0 100%;
-  rotate: 2.5deg;
+  rotate: 1deg;
 }
 .spine::before,
 .spine::after {

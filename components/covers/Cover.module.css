@@ -2,115 +2,179 @@
   position: relative;
   overflow: hidden;
   border-radius: 8px;
+  isolation: isolate;
 }
-.art,
+
+/* Layers bleed 5% past the edges so pointer drift never shows a gap at the border. */
+.layer {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  overflow: visible;
+  transition: translate 0.5s var(--ease);
+}
 .image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.image {
   object-fit: cover;
-  transition: transform 0.8s var(--ease);
+  scale: 1.02;
+  transition:
+    scale 0.8s var(--ease),
+    translate 0.5s var(--ease);
 }
 
-/* Moving parts rest here and travel when the cover wakes. */
-.art * {
+/* Moving parts. Only these get a transform origin: lines placed with a transform attribute
+   (the sun rays) must keep their own. */
+.sunRig,
+.rays,
+.ground,
+.arch,
+.lamp,
+.door,
+.stripe,
+.rise,
+.halo,
+.dot,
+.blockA,
+.blockB,
+.blockC,
+.ring,
+.ringDot {
   transform-box: fill-box;
   transform-origin: center;
   transition:
     transform 0.7s var(--ease),
     opacity 0.5s ease,
-    stroke-dashoffset 0.9s var(--ease);
+    stroke-dasharray 0.9s var(--ease);
 }
+
+/* Resting state */
 .rays {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.7) rotate(-20deg);
 }
-.ground {
-  transform: translateY(0);
+.lamp {
+  transform: scale(0.4);
 }
 .door {
-  transform-origin: 50% 100%;
+  transform-origin: 0 50%;
+}
+.stripe {
+  transition-delay: calc(var(--i, 0) * 25ms);
+}
+.halo {
+  opacity: 0;
+  transform: scale(0.86);
+}
+.dot {
+  transition-delay: calc(var(--d, 0) * 40ms);
+}
+.blockC {
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
 }
 .ring {
-  stroke-dashoffset: 0;
+  stroke-dasharray: 72 28;
   transform: rotate(-90deg);
 }
 .ringDot {
   transform: scale(0);
 }
 
-/* Wake: an enclosing control is hovered or focused, or the cover is marked active. */
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .sun,
-.cover[data-active="true"] .sun {
-  transform: translateY(-9px) scale(1.06);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .rays,
-.cover[data-active="true"] .rays {
-  opacity: 1;
-  transform: scale(1);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .ground,
-.cover[data-active="true"] .ground {
-  transform: translateY(5px);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .arch,
-.cover[data-active="true"] .arch {
-  transform: translateY(-4px);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .door,
-.cover[data-active="true"] .door {
-  transform: scaleY(1.35) scaleX(1.12);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .stripes,
-.cover[data-active="true"] .stripes {
-  transform: translateX(12px);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .rise,
-.cover[data-active="true"] .rise {
-  transform: translateY(-14px) scale(1.04);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .dots,
-.cover[data-active="true"] .dots {
-  transform: translate(8px, 8px) scale(1.04);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .blockA,
-.cover[data-active="true"] .blockA {
-  transform: translate(-5px, -5px);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .blockB,
-.cover[data-active="true"] .blockB {
-  transform: translate(5px, 5px);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .ring,
-.cover[data-active="true"] .ring {
-  transform: rotate(90deg);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .ringDot,
-.cover[data-active="true"] .ringDot {
-  transform: scale(1);
-}
-:is(a, button, [data-wake]):is(:hover, :focus-visible) .cover .image,
-.cover[data-active="true"] .image {
-  transform: scale(1.04);
+/* Awake: an enclosing link, button or [data-wake] element is hovered or focused,
+   or the cover itself is marked active (pulled-out spine, desk item on a phone). */
+.cover:is([data-active="true"], :is(a, button, [data-wake]):is(:hover, :focus-visible) *) {
+  & .sunRig {
+    transform: translateY(-8px);
+  }
+  & .rays {
+    opacity: 1;
+    transform: none;
+  }
+  & .ground {
+    transform: translateY(4px);
+  }
+  & .arch {
+    transform: translateY(-3px);
+  }
+  & .door {
+    transform: scaleX(0.16) skewY(-10deg);
+  }
+  & .lamp {
+    transform: none;
+  }
+  & .stripe:nth-child(odd) {
+    transform: translateY(-8px);
+  }
+  & .stripe:nth-child(even) {
+    transform: translateY(8px);
+  }
+  & .rise {
+    transform: translateY(-12px);
+  }
+  & .halo {
+    opacity: 1;
+    transform: none;
+  }
+  & .dot {
+    transform: scale(1.7);
+  }
+  & .blockA {
+    transform: translate(-5px, -5px) rotate(-3deg);
+  }
+  & .blockB {
+    transform: translate(5px, 5px) rotate(2deg);
+  }
+  & .blockC {
+    opacity: 1;
+    transform: none;
+  }
+  & .ring {
+    stroke-dasharray: 100 0;
+    transform: rotate(90deg);
+  }
+  & .ringDot {
+    transform: none;
+  }
+  & .image {
+    scale: 1.07;
+  }
 }
 
-/* Pointer follow: set by <PointerTilt>. Layers drift by depth, never more than a few pixels. */
-[data-tilt] .cover .art > * {
-  translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 5px);
+/* Pointer follow, set by <PointerTilt>: deeper layers travel further. */
+[data-tilt] .layer {
+  translate: calc(var(--px, 0) * var(--depth, 1) * 10px) calc(var(--py, 0) * var(--depth, 1) * 10px);
 }
-[data-tilt] .cover .art > :last-child {
-  translate: calc(var(--px, 0) * -3px) calc(var(--py, 0) * -3px);
+[data-tilt] .image {
+  translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art *,
-  .image {
+  .layer,
+  .image,
+  .sunRig,
+  .rays,
+  .ground,
+  .arch,
+  .lamp,
+  .door,
+  .stripe,
+  .rise,
+  .halo,
+  .dot,
+  .blockA,
+  .blockB,
+  .blockC,
+  .ring,
+  .ringDot {
     transition: none;
   }
-  [data-tilt] .cover .art > * {
+  [data-tilt] .layer,
+  [data-tilt] .image {
     translate: none;
   }
 }

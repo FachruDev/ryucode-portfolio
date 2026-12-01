@@ -18,10 +18,11 @@ Gunakan branch Neon terpisah (misalnya `dev`) untuk `DATABASE_URL` dan `AWS_ENDP
 bun run db:generate                                        # setelah mengubah lib/db/schema.ts
 MIGRATION_DATABASE_URL="postgresql://..." bun run db:migrate   # selalu sebut target secara eksplisit
 bun run db:seed                                            # impor catatan contoh dari scripts/seed/jurnal
+bun run db:seed-images                                     # foto contoh CC0 untuk sampul dan potret
 bun run admin:create                                       # buat akun CMS (satu pemilik, pendaftaran publik mati)
 ```
 
-Skrip `db:seed` dan `admin:create` menampilkan host database tujuan dan meminta konfirmasi sebelum menulis.
+Skrip `db:seed`, `db:seed-images`, dan `admin:create` menampilkan host database tujuan dan meminta konfirmasi sebelum menulis. Foto contoh berlisensi CC0 1.0 dari StockSnap; sumber dan fotografernya tercatat di `scripts/seed/images.json`. Ganti dengan foto sendiri lewat CMS.
 
 ## Menulis
 

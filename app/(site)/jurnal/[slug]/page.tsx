@@ -57,7 +57,7 @@ export default async function EntryPage({ params }: PageProps<"/jurnal/[slug]">)
             </div>
             <PointerTilt className={styles.heroCoverWrap}>
               <ViewTransition name={`cover-${entry.slug}`} share="morph" default="none">
-                <Cover color={entry.color} pattern={entry.cover} image={entry.coverImage} className={styles.heroCover} />
+                <Cover color={entry.color} pattern={entry.cover} image={entry.coverImage} className={styles.heroCover} eager />
               </ViewTransition>
             </PointerTilt>
           </div>

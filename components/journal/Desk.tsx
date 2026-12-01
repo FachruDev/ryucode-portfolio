@@ -72,7 +72,7 @@ export function Desk({ items }: { items: Entry[] }) {
               onFocus={() => pick(item)}
             >
               <ViewTransition name={`cover-${item.slug}`} share="morph" default="none">
-                <Cover color={item.color} pattern={item.cover} image={item.coverImage} active={active === item.slug} className={styles.cover}>
+                <Cover color={item.color} pattern={item.cover} image={item.coverImage} active={active === item.slug} eager={item.desk === 1} className={styles.cover}>
                   <span className="cover-chip mono">{KINDS[item.kind]}</span>
                   {item.kind === "kutipan" && (
                     <span className="cover-quote serif" style={{ color: inkOn(item.color) }}>

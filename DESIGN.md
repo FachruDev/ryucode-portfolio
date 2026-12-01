@@ -27,7 +27,7 @@ Sebagian besar situs bekerja seperti rak: benda bereaksi saat disentuh, seperti 
 
 | Benda | Reaksi | Alasan |
 |---|---|---|
-| Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
+| Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya. Setiap pola adalah tumpukan lapisan: tekstur (boleh terpotong), pita (merentang ke lebar sampul), dan figur (selalu utuh), sehingga sampul lebar maupun tegak tidak memotong motif. | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
 | Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser; tetangga condong 2.5° | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
 | Potret dan sampul catatan | Lapisan bergeser beberapa piksel mengikuti kursor (`PointerTilt`) | Satu titik fokus per halaman yang terasa bisa disentuh. |
 | Wordmark di footer | Huruf yang ditunjuk terangkat, tetangganya condong | Mengulang motif rak di bagian paling bawah setiap halaman. |
