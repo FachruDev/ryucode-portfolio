@@ -5,9 +5,9 @@ import { Cover } from "@/components/covers/Cover";
 import { saveEntry } from "@/lib/cms/entry-actions";
 import { initialFormState } from "@/lib/cms/form-state";
 import { DESK_SLOTS, KINDS, STATUSES, type CoverPattern, type Kind, type ProjectFacts, type Status } from "@/lib/journal/types";
-import { BodyEditor } from "./BodyEditor";
 import { ColorField } from "./ColorField";
 import { CoverPicker } from "./CoverPicker";
+import { RichEditor } from "./editor/RichEditor";
 import { ImageUpload } from "./ImageUpload";
 
 export type EntryFormValues = {
@@ -37,7 +37,8 @@ function slugify(text: string) {
     .slice(0, 80);
 }
 
-export function EntryForm({ initial }: { initial: EntryFormValues }) {
+/** `imageBase` is the public URL of our bucket, used by the editor to refuse foreign images. */
+export function EntryForm({ initial, imageBase }: { initial: EntryFormValues; imageBase: string }) {
   const [state, action, pending] = useActionState(saveEntry, initialFormState);
   const [title, setTitle] = useState(initial.title);
   const [slug, setSlug] = useState(initial.slug);
@@ -119,7 +120,7 @@ export function EntryForm({ initial }: { initial: EntryFormValues }) {
           {errors.excerpt && <p className="cms-error">{errors.excerpt}</p>}
         </div>
 
-        <BodyEditor name="body" defaultValue={initial.body} error={errors.body} />
+        <RichEditor name="body" label="Isi catatan" defaultValue={initial.body} imageBase={imageBase} error={errors.body} />
 
         {(kind === "dibaca" || kind === "kutipan") && (
           <div className="cms-field">

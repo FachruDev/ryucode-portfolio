@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DeleteEntryButton } from "@/components/admin/DeleteEntryButton";
 import { EntryForm } from "@/components/admin/EntryForm";
 import { requireAdmin } from "@/lib/auth/session";
+import { publicBaseUrl } from "@/lib/storage/s3";
 import { getEntryForAdmin } from "@/lib/journal/queries";
 
 export const metadata: Metadata = { title: "Sunting catatan" };
@@ -38,6 +39,7 @@ export default async function EditEntryPage({ params, searchParams }: PageProps<
         </p>
       )}
       <EntryForm
+        imageBase={publicBaseUrl()}
         initial={{
           id: entry.id,
           title: entry.title,

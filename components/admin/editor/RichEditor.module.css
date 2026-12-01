@@ -1,0 +1,131 @@
+.frame {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base);
+}
+.frame:focus-within {
+  border-color: var(--ink);
+}
+.frame[data-invalid="true"] {
+  border: 2px solid var(--ink);
+}
+
+/* The toolbar stays in reach while a long entry scrolls. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 56px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px 8px 0 0;
+  background: var(--base);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+}
+.tool {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tool:not([aria-pressed="true"]):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.tool[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--base);
+}
+.tool:disabled {
+  opacity: 0.35;
+}
+.tool:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+}
+.sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: var(--line);
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.linkLabel {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.linkRow input {
+  flex: 1 1 260px;
+}
+.linkRow p {
+  width: 100%;
+  margin: 0;
+}
+.imagePanel {
+  padding: 4px 16px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The writing area itself: same type as the journal page, with room to breathe. */
+.area {
+  min-height: 420px;
+  padding: 28px clamp(16px, 4vw, 48px) 40px;
+  outline: none;
+}
+.area :global(.is-editor-empty:first-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted);
+  pointer-events: none;
+}
+.area img {
+  display: block;
+  margin: 24px 0;
+}
+.area :global(.ProseMirror-selectednode) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.area a {
+  cursor: text;
+}
+
+@media (max-width: 699px) {
+  /* One row that scrolls sideways, so the toolbar never eats the writing space. */
+  .tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tool {
+    flex: none;
+    padding: 0 10px;
+  }
+  .sep {
+    display: none;
+  }
+}

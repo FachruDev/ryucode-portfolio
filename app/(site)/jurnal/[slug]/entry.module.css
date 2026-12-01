@@ -83,49 +83,6 @@
   letter-spacing: -0.02em;
   font-weight: 500;
 }
-.prose {
-  font-size: 20px;
-  line-height: 1.62;
-}
-.prose p {
-  margin: 0 0 1em;
-}
-.prose h2 {
-  margin: 56px 0 14px;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-}
-.prose h2:first-child {
-  margin-top: 0;
-}
-.prose a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.2em;
-}
-.prose img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-.prose blockquote {
-  margin: 56px 0;
-  padding: 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(34px, 4.6vw, 60px);
-  line-height: 1.02;
-  font-style: italic;
-}
-.prose blockquote p {
-  margin: 0;
-}
-
 .facts {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
@@ -182,9 +139,6 @@
   }
   .heroCover {
     aspect-ratio: 3 / 2;
-  }
-  .prose {
-    font-size: 18px;
   }
   .nextCover {
     width: 72px;

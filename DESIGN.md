@@ -32,7 +32,7 @@ Sebagian besar situs bekerja seperti rak: benda bereaksi saat disentuh, seperti 
 | Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser ke samping; tetangga condong 1°, tidak sampai menimpa buku sebelah | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
 | Potret dan sampul catatan | Lapisan bergeser beberapa piksel mengikuti kursor (`PointerTilt`) | Satu titik fokus per halaman yang terasa bisa disentuh. |
 | Wordmark di footer | Huruf yang ditunjuk terangkat, tetangganya condong | Mengulang motif rak di bagian paling bawah setiap halaman. |
-| CMS | Pilihan pola dan pratinjau sampul ikut bergerak saat disentuh | Penulis melihat benda yang sama dengan yang dilihat pembaca. |
+| CMS | Pilihan pola dan pratinjau sampul ikut bergerak saat disentuh. Editor isi memakai tipografi halaman catatan dan hanya menawarkan format yang bisa ditampilkan halaman itu. | Penulis melihat benda yang sama dengan yang dilihat pembaca. |
 
 Semua reaksi butuh aksi (hover, fokus, gulir, klik) dan berhenti saat perangkat meminta gerak dikurangi.
 

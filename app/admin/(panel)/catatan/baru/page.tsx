@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EntryForm } from "@/components/admin/EntryForm";
 import { requireAdmin } from "@/lib/auth/session";
+import { publicBaseUrl } from "@/lib/storage/s3";
 
 export const metadata: Metadata = { title: "Catatan baru" };
 
@@ -19,6 +20,7 @@ export default async function NewEntryPage() {
         </div>
       </div>
       <EntryForm
+        imageBase={publicBaseUrl()}
         initial={{
           id: "",
           title: "",

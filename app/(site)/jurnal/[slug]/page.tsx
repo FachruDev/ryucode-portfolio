@@ -12,6 +12,7 @@ import { inkOn } from "@/lib/color";
 import { getPublishedEntries, getPublishedEntry } from "@/lib/journal/queries";
 import { KINDS, formatDate } from "@/lib/journal/types";
 import { cx } from "@/lib/tint";
+import prose from "@/components/journal/Prose.module.css";
 import styles from "./entry.module.css";
 
 export async function generateStaticParams() {
@@ -83,7 +84,7 @@ async function Entry({ params }: { params: Promise<{ slug: string }> }) {
 
         <article className={cx("wrap", styles.article)}>
           {entry.excerpt && entry.kind !== "kutipan" && <p className={styles.lead}>{entry.excerpt}</p>}
-          <div className={styles.prose}>
+          <div className={cx(styles.prose, prose.prose)}>
             <Markdown source={entry.body} />
           </div>
 

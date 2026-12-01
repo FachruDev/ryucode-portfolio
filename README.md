@@ -31,7 +31,7 @@ Skrip `db:seed`, `db:seed-images`, `admin:create`, dan `admin:password` menampil
 
 Buka `/admin`, masuk, lalu:
 
-- **Catatan**: judul, jenis (dikerjakan, dibaca, kutipan, pendapat), status draf atau terbit, tanggal, warna, pola sampul atau foto sampul, posisi di meja beranda (slot 1 sampai 8), ringkasan, dan isi dalam Markdown. Gambar bisa disisipkan langsung ke isi.
+- **Catatan**: judul, jenis (dikerjakan, dibaca, kutipan, pendapat), status draf atau terbit, tanggal, warna, pola sampul atau foto sampul, posisi di meja beranda (slot 1 sampai 8), ringkasan, dan isi. Isi ditulis di editor bertombol (judul bagian, tebal, miring, tautan, kutipan, daftar, pemisah, gambar) yang tampil persis seperti halaman catatan; di database tetap disimpan sebagai Markdown.
 - **Pengaturan**: nama, peran, kota, fokus, perkenalan, email publik, tautan footer, warna dan foto potret, dan daftar "yang membentuk saya".
 - **Akun**: ganti kata sandi (minimal 12 karakter). Perangkat lain yang masih masuk langsung dikeluarkan.
 
