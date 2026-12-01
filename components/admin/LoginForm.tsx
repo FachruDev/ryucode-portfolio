@@ -20,8 +20,11 @@ export function LoginForm() {
     });
     setPending(false);
     if (failure) {
-      // One message for every failure so the form never reveals which emails exist.
-      setError(failure.status === 429 ? "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi." : "Email atau kata sandi salah.");
+      // Wrong email and wrong password share one message, so the form never reveals which emails
+      // exist. A server or configuration fault gets its own message: it is not the owner's typo.
+      if (failure.status === 429) setError("Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.");
+      else if (failure.status === 401 || failure.status === 400) setError("Email atau kata sandi salah.");
+      else setError(`Server menolak permintaan masuk (kode ${failure.status || "jaringan"}). Ini bukan soal kata sandi; periksa log server.`);
       return;
     }
     router.replace("/admin");
