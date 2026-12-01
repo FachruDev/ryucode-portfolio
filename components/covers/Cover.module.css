@@ -15,6 +15,13 @@
   overflow: visible;
   transition: translate 0.5s var(--ease);
 }
+/* Holds the duotone filter. Zero-sized rather than display: none, which would disable the filter. */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 .image {
   position: absolute;
   inset: 0;
@@ -33,6 +40,8 @@
 .rays,
 .ground,
 .arch,
+.archLine,
+.lens,
 .lamp,
 .door,
 .stripe,
@@ -52,7 +61,15 @@
     stroke-dasharray 0.9s var(--ease);
 }
 
+/* A framed photo rests toned in the cover color; the toned copy fades out when the cover wakes. */
+.toned {
+  transition: opacity 0.7s ease;
+}
+
 /* Resting state */
+.lens {
+  transform: scale(0.92);
+}
 .rays {
   opacity: 0;
   transform: scale(0.7) rotate(-20deg);
@@ -101,6 +118,15 @@
   & .arch {
     transform: translateY(-3px);
   }
+  & .archLine {
+    transform: translateY(2px) scale(1.03);
+  }
+  & .lens {
+    transform: none;
+  }
+  & .toned {
+    opacity: 0;
+  }
   & .door {
     transform: scaleX(0.16) skewY(-10deg);
   }
@@ -143,6 +169,13 @@
   & .image {
     scale: 1.07;
   }
+  /* Over a photo, stripes and dots step aside instead of growing, so waking reveals it. */
+  &[data-photo] .stripe:nth-child(n) {
+    transform: scaleX(0.35);
+  }
+  &[data-photo] .dot {
+    transform: scale(0.45);
+  }
 }
 
 /* Pointer follow, set by <PointerTilt>: deeper layers travel further. */
@@ -156,6 +189,9 @@
 @media (prefers-reduced-motion: reduce) {
   .layer,
   .image,
+  .toned,
+  .archLine,
+  .lens,
   .sunRig,
   .rays,
   .ground,

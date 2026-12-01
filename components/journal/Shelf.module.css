@@ -168,8 +168,10 @@
 .dibaca:is(:hover, :focus-visible, .on)::after {
   transform: translateY(6px);
 }
+/* The strap runs the full height of the spine, so it only slides sideways: any rotation would
+   swing its ends tens of pixels past the edge and across the next spine. */
 .pendapat:is(:hover, :focus-visible, .on)::after {
-  transform: translateX(8px) rotate(10deg);
+  transform: translateX(9px);
 }
 .kutipan:is(:hover, :focus-visible, .on)::before {
   transform: scale(1.5);

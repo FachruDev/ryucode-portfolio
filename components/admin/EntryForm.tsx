@@ -198,13 +198,14 @@ export function EntryForm({ initial }: { initial: EntryFormValues }) {
             <Cover color={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#8A8A85"} pattern={cover} image={coverImage || null} className="cms-preview" />
           </div>
           <ColorField name="color" label="Warna catatan" value={color} onChange={setColor} error={errors.color} />
-          <CoverPicker name="cover" color={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#8A8A85"} value={cover} onChange={setCover} />
+          <CoverPicker name="cover" color={/^#[0-9a-fA-F]{6}$/.test(color) ? color : "#8A8A85"} image={coverImage || null} value={cover} onChange={setCover} />
           <ImageUpload label="Foto sampul (opsional)" onUploaded={(result) => setCoverImage(result.url)} />
           {coverImage && (
             <button type="button" className="cms-btn quiet" onClick={() => setCoverImage("")}>
-              Pakai pola, hapus foto sampul
+              Hapus foto sampul
             </button>
           )}
+          <p className="cms-hint">Foto tampil di dalam pola yang dipilih, diwarnai dengan warna catatan sampai disentuh. Di halaman catatan foto tampil utuh.</p>
           {errors.coverImage && <p className="cms-error">{errors.coverImage}</p>}
         </div>
       </div>

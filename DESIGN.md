@@ -13,7 +13,8 @@ Design read: portfolio pribadi dan jurnal untuk pembaca yang datang untuk meliha
 | Banyak warna di satu halaman | Bukan palet bebas: setiap warna milik satu catatan dan selalu muncul bersama labelnya. Antarmuka sendiri hanya dua tinta netral. |
 | Beranda sebagai meja, jurnal sebagai rak | Isi utama situs adalah benda yang selesai dikerjakan dan dibaca. Meja dan rak menyusunnya sebagai benda, bukan sebagai daftar. Ini motif identitasnya. |
 | Kolase meja dengan ukuran berbeda | Ukuran mengikuti posisi pilihan penulis (`meta.desk`), bukan template grid. Slot 1 untuk karya yang paling ingin ditunjukkan. |
-| Sampul geometris dari satu warna | Placeholder jujur untuk catatan tanpa foto. Polanya dipilih penulis, warnanya dari catatan. |
+| Sampul geometris dari satu warna | Polanya dipilih penulis, warnanya dari catatan. Tanpa foto, pola berdiri sendiri. |
+| Foto selalu di dalam bingkai pola | Foto tidak pernah menggantikan sampul. Matahari, garis, dan titik digambar di atas foto; lengkung, terbit, blok, dan cincin memegang foto di dalam bentuknya. Saat diam foto diwarnai dua nada dengan warna catatan, jadi meja tetap satu palet. Hanya halaman catatan yang menampilkan foto utuh (`photo="fill"`). |
 | Bricolage Grotesque | Nakal di ukuran besar, tenang di ukuran kecil, jadi satu keluarga bisa membawa judul dan isi. |
 | Instrument Serif | Hanya untuk kutipan, selalu besar dan miring, supaya kutipan terasa berbeda dari tulisan sendiri. |
 | Fragment Mono | Label kecil: jenis, tanggal, keterangan. Tidak dipakai untuk judul. |
@@ -27,8 +28,8 @@ Sebagian besar situs bekerja seperti rak: benda bereaksi saat disentuh, seperti 
 
 | Benda | Reaksi | Alasan |
 |---|---|---|
-| Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya. Setiap pola adalah tumpukan lapisan: tekstur (boleh terpotong), pita (merentang ke lebar sampul), dan figur (selalu utuh), sehingga sampul lebar maupun tegak tidak memotong motif. | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
-| Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser; tetangga condong 2.5° | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
+| Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya. Setiap pola adalah tumpukan lapisan: tekstur (boleh terpotong), pita (merentang ke lebar sampul), dan figur (selalu utuh), sehingga sampul lebar maupun tegak tidak memotong motif. Dengan foto, foto kembali berwarna saat sampul bangun, dan garis serta titik menyingkir supaya foto terlihat. | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
+| Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser ke samping; tetangga condong 1°, tidak sampai menimpa buku sebelah | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
 | Potret dan sampul catatan | Lapisan bergeser beberapa piksel mengikuti kursor (`PointerTilt`) | Satu titik fokus per halaman yang terasa bisa disentuh. |
 | Wordmark di footer | Huruf yang ditunjuk terangkat, tetangganya condong | Mengulang motif rak di bagian paling bawah setiap halaman. |
 | CMS | Pilihan pola dan pratinjau sampul ikut bergerak saat disentuh | Penulis melihat benda yang sama dengan yang dilihat pembaca. |

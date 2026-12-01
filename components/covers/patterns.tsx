@@ -9,13 +9,35 @@ import styles from "./Cover.module.css";
 //   band     stretches to the box (ground lines), so it always sits at the same height
 //   figure   always shows whole (sun, arch, ring); `align` picks where it sits
 // Class names on the moving parts are what Cover.module.css animates when the cover wakes.
+//
+// With a photo, the pattern stays and frames it. Backdrop patterns (sun, stripes, dots) draw over
+// the photo, which Cover puts behind them; the others hold the photo inside one of their shapes.
 type Colors = { base: string; light: string; dark: string };
+export type Photo = { href: string; filter: string; id: string };
 type Layer = { fit: "texture" | "band" | "figure"; align?: string; depth: number; art: ReactNode };
+
+export const BACKDROP_PATTERNS = new Set<CoverPattern>(["matahari", "garis", "titik"]);
 
 const FIT = { texture: "xMidYMid slice", band: "none" } as const;
 
-const PATTERNS: Record<CoverPattern, (c: Colors) => Layer[]> = {
-  matahari: ({ light, dark }) => [
+/** The photo cropped to one shape: full color underneath, the toned copy on top fades out on wake. */
+function Window({ photo, name, box, children }: { photo: Photo; name: string; box: [number, number, number, number]; children: ReactNode }) {
+  const clip = `${photo.id}-${name}`;
+  const [x, y, width, height] = box;
+  const image = { href: photo.href, x, y, width, height, preserveAspectRatio: "xMidYMid slice" };
+  return (
+    <>
+      <clipPath id={clip}>{children}</clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <image {...image} />
+        <image {...image} className={styles.toned} filter={`url(#${photo.filter})`} />
+      </g>
+    </>
+  );
+}
+
+const PATTERNS: Record<CoverPattern, (c: Colors, photo?: Photo) => Layer[]> = {
+  matahari: ({ light, dark }, photo) => [
     {
       fit: "figure",
       align: "xMidYMid",
@@ -31,15 +53,24 @@ const PATTERNS: Record<CoverPattern, (c: Colors) => Layer[]> = {
         </g>
       ),
     },
-    { fit: "band", depth: 0.5, art: <rect className={styles.ground} x="-10" y="70" width="120" height="40" fill={dark} /> },
+    { fit: "band", depth: 0.5, art: <rect className={styles.ground} x="-10" y={photo ? 78 : 70} width="120" height="40" fill={dark} /> },
   ],
 
-  lengkung: ({ base, light, dark }) => [
+  lengkung: ({ base, light, dark }, photo) => [
     {
       fit: "figure",
       align: "xMidYMax",
       depth: 1,
-      art: (
+      art: photo ? (
+        <>
+          <path className={styles.archLine} d="M16 112V58a34 34 0 0 1 68 0v54" fill="none" stroke={light} strokeWidth="1.5" />
+          <g className={styles.arch}>
+            <Window photo={photo} name="arch" box={[16, 24, 68, 88]}>
+              <path d="M16 112V58a34 34 0 0 1 68 0v54Z" />
+            </Window>
+          </g>
+        </>
+      ) : (
         <>
           <path className={styles.arch} d="M16 112V58a34 34 0 0 1 68 0v54Z" fill={light} />
           <path d="M32 112V74a18 18 0 0 1 36 0v38Z" fill={dark} />
@@ -64,7 +95,7 @@ const PATTERNS: Record<CoverPattern, (c: Colors) => Layer[]> = {
     },
   ],
 
-  terbit: ({ light, dark }) => [
+  terbit: ({ light, dark }, photo) => [
     {
       fit: "figure",
       align: "xMidYMax",
@@ -72,7 +103,13 @@ const PATTERNS: Record<CoverPattern, (c: Colors) => Layer[]> = {
       art: (
         <g className={styles.rise}>
           <circle className={styles.halo} cx="50" cy="96" r="50" fill="none" stroke={light} strokeWidth="1.5" />
-          <circle cx="50" cy="96" r="40" fill={dark} />
+          {photo ? (
+            <Window photo={photo} name="rise" box={[10, 56, 80, 80]}>
+              <circle cx="50" cy="96" r="40" />
+            </Window>
+          ) : (
+            <circle cx="50" cy="96" r="40" fill={dark} />
+          )}
         </g>
       ),
     },
@@ -96,38 +133,53 @@ const PATTERNS: Record<CoverPattern, (c: Colors) => Layer[]> = {
     },
   ],
 
-  blok: ({ light, dark }) => [
+  blok: ({ light, dark }, photo) => [
     {
       fit: "figure",
       align: "xMidYMid",
       depth: 1,
       art: (
         <>
-          <rect className={styles.blockA} x="14" y="16" width="44" height="48" fill={light} />
-          <rect className={styles.blockB} x="40" y="40" width="44" height="44" fill={dark} />
+          {photo ? (
+            <g className={styles.blockA}>
+              <Window photo={photo} name="block" box={[10, 10, 52, 58]}>
+                <rect x="10" y="10" width="52" height="58" />
+              </Window>
+            </g>
+          ) : (
+            <rect className={styles.blockA} x="14" y="16" width="44" height="48" fill={light} />
+          )}
+          <rect className={styles.blockB} x={photo ? 46 : 40} y={photo ? 52 : 40} width={photo ? 38 : 44} height={photo ? 36 : 44} fill={dark} />
           <rect className={styles.blockC} x="66" y="16" width="16" height="16" fill="none" stroke={light} strokeWidth="2" />
         </>
       ),
     },
   ],
 
-  cincin: ({ light }) => [
+  cincin: ({ light }, photo) => [
     {
       fit: "figure",
       align: "xMidYMid",
       depth: 1,
       art: (
         <>
+          {photo && (
+            <g className={styles.lens}>
+              <Window photo={photo} name="lens" box={[28, 28, 44, 44]}>
+                <circle cx="50" cy="50" r="22" />
+              </Window>
+            </g>
+          )}
           <circle className={styles.ring} cx="50" cy="50" r="26" fill="none" stroke={light} strokeWidth="9" pathLength="100" />
-          <circle className={styles.ringDot} cx="50" cy="50" r="6" fill={light} />
+          {!photo && <circle className={styles.ringDot} cx="50" cy="50" r="6" fill={light} />}
         </>
       ),
     },
   ],
 };
 
-export function CoverArt({ pattern, ...colors }: { pattern: CoverPattern } & Colors) {
-  const layers = (PATTERNS[pattern] ?? PATTERNS.blok)(colors);
+export function CoverArt({ pattern, photo, ...colors }: { pattern: CoverPattern; photo?: Photo } & Colors) {
+  const layers = (PATTERNS[pattern] ?? PATTERNS.blok)(colors, photo);
   return layers.map((layer, i) => (
     <svg
       key={i}
