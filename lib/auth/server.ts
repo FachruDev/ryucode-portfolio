@@ -29,6 +29,8 @@ export const auth = betterAuth({
     max: 60,
     customRules: {
       "/sign-in/email": { window: 300, max: 5 },
+      // Needs a session, but a stolen cookie must not be able to guess the current password.
+      "/change-password": { window: 300, max: 5 },
     },
   },
   advanced: {

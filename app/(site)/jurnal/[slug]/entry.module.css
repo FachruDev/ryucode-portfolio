@@ -34,6 +34,10 @@
   align-items: end;
   padding-block: clamp(40px, 6vw, 72px);
 }
+/* Shown only while a slug added after the build streams in: holds the hero's height. */
+.heroPending {
+  min-height: min(60vh, 520px);
+}
 .heroText p {
   margin: 0;
 }

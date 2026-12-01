@@ -20,9 +20,12 @@ MIGRATION_DATABASE_URL="postgresql://..." bun run db:migrate   # selalu sebut ta
 bun run db:seed                                            # impor catatan contoh dari scripts/seed/jurnal
 bun run db:seed-images                                     # foto contoh CC0 untuk sampul dan potret
 bun run admin:create                                       # buat akun CMS (satu pemilik, pendaftaran publik mati)
+bun run admin:password                                     # atur kata sandi baru kalau lupa, semua sesi dikeluarkan
 ```
 
-Skrip `db:seed`, `db:seed-images`, dan `admin:create` menampilkan host database tujuan dan meminta konfirmasi sebelum menulis. Foto contoh berlisensi CC0 1.0 dari StockSnap; sumber dan fotografernya tercatat di `scripts/seed/images.json`. Ganti dengan foto sendiri lewat CMS.
+Skrip membaca `.env.local` (branch dev). Untuk database di `.env` (produksi), jalankan dengan `bun --env-file=.env scripts/create-admin.ts` atau `bun --env-file=.env scripts/reset-password.ts`. Kata sandi yang masih diingat cukup diganti di CMS, menu **Akun**.
+
+Skrip `db:seed`, `db:seed-images`, `admin:create`, dan `admin:password` menampilkan host database tujuan dan meminta konfirmasi sebelum menulis. Foto contoh berlisensi CC0 1.0 dari StockSnap; sumber dan fotografernya tercatat di `scripts/seed/images.json`. Ganti dengan foto sendiri lewat CMS.
 
 ## Menulis
 
@@ -30,6 +33,7 @@ Buka `/admin`, masuk, lalu:
 
 - **Catatan**: judul, jenis (dikerjakan, dibaca, kutipan, pendapat), status draf atau terbit, tanggal, warna, pola sampul atau foto sampul, posisi di meja beranda (slot 1 sampai 8), ringkasan, dan isi dalam Markdown. Gambar bisa disisipkan langsung ke isi.
 - **Pengaturan**: nama, peran, kota, fokus, perkenalan, email publik, tautan footer, warna dan foto potret, dan daftar "yang membentuk saya".
+- **Akun**: ganti kata sandi (minimal 12 karakter). Perangkat lain yang masih masuk langsung dikeluarkan.
 
 Perubahan tampil di situs segera setelah disimpan, tanpa deploy ulang.
 

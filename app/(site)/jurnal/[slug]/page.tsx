@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition, type CSSProperties } from "react";
+import { Suspense, ViewTransition, type CSSProperties } from "react";
 import { Cover } from "@/components/covers/Cover";
 import { PointerTilt } from "@/components/covers/PointerTilt";
 import { Markdown } from "@/components/journal/Markdown";
@@ -27,7 +27,25 @@ export async function generateMetadata({ params }: PageProps<"/jurnal/[slug]">):
   return { title: data.entry.title, description: data.entry.excerpt || undefined };
 }
 
-export default async function EntryPage({ params }: PageProps<"/jurnal/[slug]">) {
+// The slug is request data, so the entry is read inside Suspense. Slugs from generateStaticParams
+// are prerendered whole and never show the fallback; a slug added after the build streams in.
+export default function EntryPage({ params }: PageProps<"/jurnal/[slug]">) {
+  return (
+    <Suspense fallback={<EntryFallback />}>
+      <Entry params={params} />
+    </Suspense>
+  );
+}
+
+function EntryFallback() {
+  return (
+    <section className={styles.hero} aria-busy="true" aria-label="Memuat catatan">
+      <div className={cx("wrap", styles.heroInner, styles.heroPending)} />
+    </section>
+  );
+}
+
+async function Entry({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPublishedEntry(slug);
   if (!data) notFound();
