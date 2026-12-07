@@ -6,6 +6,9 @@ import { publicBaseUrl } from "@/lib/storage/s3";
 
 export const metadata: Metadata = { title: "Catatan baru" };
 
+// CMS pages wait for the session check and read live data; they are allowed to block.
+export const instant = false;
+
 export default async function NewEntryPage() {
   await requireAdmin();
 

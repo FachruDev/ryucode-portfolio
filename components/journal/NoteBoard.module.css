@@ -2,6 +2,8 @@
   margin-top: clamp(80px, 12vw, 160px);
   padding-top: 40px;
   border-top: 1px solid var(--line);
+  /* Links to #papan-coretan land with a little air above the rule. */
+  scroll-margin-top: 24px;
 }
 .head {
   margin-bottom: 40px;
@@ -15,97 +17,4 @@
   line-height: 0.86;
   letter-spacing: -0.06em;
   font-weight: 800;
-}
-
-/* Rows, newest first from the top left, so the eye and a screen reader meet the cards in the
-   same order. Each card keeps its own height, like notes pinned to a corkboard. */
-.cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 28px 24px;
-  align-items: start;
-}
-.card {
-  position: relative;
-  margin: 0;
-  padding: 30px 24px 24px;
-  border-radius: 6px;
-  rotate: var(--tilt, 0deg);
-  transition:
-    rotate 0.4s var(--ease),
-    translate 0.4s var(--ease);
-}
-/* The pin: the same mark the quote card carries on the shelf. */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
-  transition: scale 0.4s var(--ease);
-}
-@media (hover: hover) {
-  .card:hover {
-    rotate: 0deg;
-    translate: 0 -6px;
-  }
-  .card:hover::before {
-    scale: 1.4;
-  }
-}
-
-.date {
-  display: block;
-  font-size: 11px;
-  opacity: 0.75;
-}
-.text {
-  margin: 12px 0 0;
-  font-size: 19px;
-  line-height: 1.45;
-  font-weight: 500;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-.figure {
-  margin: 14px 0 0;
-}
-.figure blockquote {
-  margin: 0;
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.12;
-  font-style: italic;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-.figure figcaption {
-  margin-top: 14px;
-  font-size: 12px;
-  opacity: 0.8;
-}
-
-@media (max-width: 699px) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .card {
-    rotate: calc(var(--tilt, 0deg) / 2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .card::before {
-    transition: none;
-  }
-  .card:hover {
-    translate: none;
-  }
 }

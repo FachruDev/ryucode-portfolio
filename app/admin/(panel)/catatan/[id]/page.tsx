@@ -9,6 +9,9 @@ import { getEntryForAdmin } from "@/lib/journal/queries";
 
 export const metadata: Metadata = { title: "Sunting catatan" };
 
+// CMS pages wait for the session check and read live data; they are allowed to block.
+export const instant = false;
+
 export default async function EditEntryPage({ params, searchParams }: PageProps<"/admin/catatan/[id]">) {
   await requireAdmin();
   const [{ id }, query] = await Promise.all([params, searchParams]);

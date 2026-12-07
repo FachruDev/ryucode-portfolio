@@ -5,6 +5,9 @@ import { listNotesForAdmin } from "@/lib/journal/notes";
 
 export const metadata: Metadata = { title: "Coretan" };
 
+// CMS pages wait for the session check and read live data; they are allowed to block.
+export const instant = false;
+
 export default async function NotesPage() {
   await requireAdmin();
   const notes = await listNotesForAdmin();

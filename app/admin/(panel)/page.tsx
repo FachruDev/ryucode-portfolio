@@ -7,6 +7,9 @@ import { KINDS, STATUSES, formatDate } from "@/lib/journal/types";
 
 export const metadata: Metadata = { title: "Catatan" };
 
+// CMS pages wait for the session check and read live data; they are allowed to block.
+export const instant = false;
+
 export default async function AdminEntriesPage({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
   const [list, params] = await Promise.all([listAllEntriesForAdmin(), searchParams]);

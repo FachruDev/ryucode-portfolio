@@ -1,17 +1,20 @@
 import { ViewTransition } from "react";
 import { Cover } from "@/components/covers/Cover";
 import { Desk } from "@/components/journal/Desk";
+import { NoteCards } from "@/components/journal/NoteCards";
 import { PageTint } from "@/components/journal/PageTint";
 import { TintLink } from "@/components/journal/TintLink";
 import { PageTransition } from "@/components/site/PageTransition";
 import { NEUTRAL_TINT } from "@/lib/color";
+import { getPublishedNotes } from "@/lib/journal/notes";
 import { getPublishedEntries } from "@/lib/journal/queries";
 import { KINDS, formatDate } from "@/lib/journal/types";
 import { getSiteSettings } from "@/lib/site/queries";
 import styles from "./home.module.css";
 
 export default async function HomePage() {
-  const [entries, settings] = await Promise.all([getPublishedEntries(), getSiteSettings()]);
+  const [entries, settings, notes] = await Promise.all([getPublishedEntries(), getSiteSettings(), getPublishedNotes()]);
+  const recentNotes = notes.slice(0, 3);
   const deskItems = entries.filter((entry) => entry.desk !== null).sort((a, b) => a.desk! - b.desk!);
   const onDesk = new Set(deskItems.map((entry) => entry.slug));
   const latest = entries.slice(0, 3);
@@ -79,6 +82,20 @@ export default async function HomePage() {
                 );
               })}
             </ul>
+          </section>
+        )}
+
+        {recentNotes.length > 0 && (
+          <section className={`wrap ${styles.latest}`} aria-labelledby="dari-papan">
+            <div className={styles.latestHead}>
+              <h2 id="dari-papan" className={styles.h2}>
+                Dari papan
+              </h2>
+              <TintLink href="/jurnal#papan-coretan" tint={NEUTRAL_TINT} className="navlink" transitionTypes={["nav-lateral"]}>
+                Semua coretan
+              </TintLink>
+            </div>
+            <NoteCards notes={recentNotes} fill />
           </section>
         )}
       </div>

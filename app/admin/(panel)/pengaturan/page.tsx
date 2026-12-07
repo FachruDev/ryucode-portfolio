@@ -5,6 +5,9 @@ import { getSiteSettings } from "@/lib/site/queries";
 
 export const metadata: Metadata = { title: "Pengaturan" };
 
+// CMS pages wait for the session check and read live data; they are allowed to block.
+export const instant = false;
+
 export default async function SettingsPage() {
   await requireAdmin();
   const settings = await getSiteSettings();
