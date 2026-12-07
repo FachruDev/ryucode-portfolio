@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Fragment_Mono, Instrument_Serif } from "next/font/google";
 import { WORDMARK } from "@/lib/site/defaults";
+import { baseOpenGraph, feedAlternate } from "@/lib/site/metadata";
+import { siteUrl } from "@/lib/site/url";
 import "./globals.css";
 
 // Bricolage Grotesque: quirky at display sizes, calm at body sizes, so one family carries the whole voice.
@@ -11,8 +13,13 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  // Share images, the feed link and canonical URLs resolve against the production address.
+  metadataBase: new URL(siteUrl()),
   title: { default: WORDMARK, template: `%s · ${WORDMARK}` },
   description: "Portfolio dan jurnal: proyek yang selesai, buku yang selesai dibaca, dan pendapat yang terbentuk sesudahnya.",
+  openGraph: { type: "website", ...baseOpenGraph },
+  twitter: { card: "summary_large_image" },
+  alternates: { types: feedAlternate },
 };
 
 // Runs before first paint so the stored or system theme never flashes the other one.

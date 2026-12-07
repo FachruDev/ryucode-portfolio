@@ -11,6 +11,7 @@ import { PageTransition } from "@/components/site/PageTransition";
 import { inkOn } from "@/lib/color";
 import { getPublishedEntries, getPublishedEntry } from "@/lib/journal/queries";
 import { KINDS, formatDate } from "@/lib/journal/types";
+import { baseOpenGraph, feedAlternate } from "@/lib/site/metadata";
 import { cx } from "@/lib/tint";
 import prose from "@/components/journal/Prose.module.css";
 import styles from "./entry.module.css";
@@ -25,7 +26,15 @@ export async function generateMetadata({ params }: PageProps<"/jurnal/[slug]">):
   const { slug } = await params;
   const data = await getPublishedEntry(slug);
   if (!data) return {};
-  return { title: data.entry.title, description: data.entry.excerpt || undefined };
+  const { entry } = data;
+  const description = entry.excerpt || undefined;
+  return {
+    title: entry.title,
+    description,
+    alternates: { canonical: `/jurnal/${entry.slug}`, types: feedAlternate },
+    // The share image comes from opengraph-image.tsx next to this page.
+    openGraph: { ...baseOpenGraph, type: "article", title: entry.title, description, url: `/jurnal/${entry.slug}`, ...(entry.date ? { publishedTime: entry.date } : {}) },
+  };
 }
 
 // The slug is request data, so the entry is read inside Suspense. Slugs from generateStaticParams

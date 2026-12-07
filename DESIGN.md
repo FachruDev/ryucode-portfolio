@@ -21,6 +21,7 @@ Design read: portfolio pribadi dan jurnal untuk pembaca yang datang untuk meliha
 | Fragment Mono | Label kecil: jenis, tanggal, keterangan. Tidak dipakai untuk judul. |
 | Sudut 8 px (sampul), pil (tombol, label), 4 px (punggung buku) | Bentuk menandai jenis benda: sampul, kontrol, dan barang di rak. |
 | Gerak: latar 600 ms, angkat 400 ms, sampul jadi halaman 550 ms | Gerak hanya muncul karena aksi pengunjung. Satu kurva untuk semuanya: `cubic-bezier(.3, .7, .2, 1)`. |
+| Kartu bagikan dari benda yang sama | Gambar bagikan catatan memakai warna, judul, dan sampulnya dalam pose "bangun"; kartu situs memakai rak dengan tanda jenis yang sama. Link yang dibagikan sudah membawa identitas sebelum diklik. |
 | Tidak dipakai: parallax, loop tanpa akhir, kursor kustom | Tidak ada yang bergerak tanpa diminta. Semua gerak berhenti saat perangkat meminta gerak dikurangi. |
 
 ## Benda yang bereaksi

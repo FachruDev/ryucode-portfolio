@@ -38,6 +38,13 @@ Buka `/admin`, masuk, lalu:
 
 Perubahan tampil di situs segera setelah disimpan, tanpa deploy ulang.
 
+## Dibagikan dan ditemukan
+
+- **Gambar bagikan** (1200 × 630) dibuat otomatis: tiap catatan memakai warna, judul, dan sampulnya (foto atau pola dalam pose "bangun"); halaman lain memakai kartu situs dengan rak dari warna catatan. Font ada di `assets/fonts` (OFL).
+- **RSS** di `/rss.xml` (catatan bertanggal, terbaru dulu), ditautkan dari setiap halaman.
+- **Sitemap** di `/sitemap.xml` dan **robots.txt** (CMS dan API tidak diindeks).
+- Alamat lengkap memakai `SITE_URL`, lalu `BETTER_AUTH_URL`, lalu alamat produksi dari Vercel.
+
 ## Struktur
 
 ```
