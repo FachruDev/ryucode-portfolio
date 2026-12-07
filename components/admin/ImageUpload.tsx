@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useTransition } from "react";
 import { uploadImage, type UploadResult } from "@/lib/cms/media-actions";
+import { MAX_SOURCE_BYTES, formatBytes, prepareImage } from "./prepare-image";
 
 type Props = {
   label: string;
@@ -23,16 +24,22 @@ export function ImageUpload({ label, onUploaded, askAlt }: Props) {
       setMessage("Pilih gambar dulu.");
       return;
     }
-    const data = new FormData();
-    data.set("file", file);
-    data.set("alt", alt);
+    if (file.size > MAX_SOURCE_BYTES) {
+      setMessage("File ini terlalu besar. Pilih foto di bawah 40 MB.");
+      return;
+    }
     startTransition(async () => {
+      const prepared = await prepareImage(file);
+      const data = new FormData();
+      data.set("file", prepared.file);
+      data.set("alt", alt);
       const result = await uploadImage(data);
       if (!result.ok) {
         setMessage(result.message);
         return;
       }
-      setMessage(`Terunggah (${result.width} × ${result.height}).`);
+      const sizes = prepared.file === file ? formatBytes(file.size) : `${formatBytes(prepared.file.size)}, aslinya ${formatBytes(prepared.originalBytes)}`;
+      setMessage(`Terunggah: ${result.width} × ${result.height}, ${sizes}.`);
       onUploaded(result, alt);
       setAlt("");
       if (fileRef.current) fileRef.current.value = "";
@@ -54,7 +61,7 @@ export function ImageUpload({ label, onUploaded, askAlt }: Props) {
           {pending ? "Mengunggah..." : "Unggah"}
         </button>
         <span className="cms-hint" role="status">
-          {message || "PNG, JPG, WebP, GIF, atau AVIF. Maksimal 5 MB."}
+          {message || "PNG, JPG, WebP, GIF, atau AVIF. Foto diperkecil otomatis dan data lokasinya dibuang. GIF maksimal 5 MB."}
         </span>
       </div>
     </div>

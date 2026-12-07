@@ -38,6 +38,8 @@ Buka `/admin`, masuk, lalu:
 
 Perubahan tampil di situs segera setelah disimpan, tanpa deploy ulang.
 
+Foto yang diunggah (sampul, potret, gambar di isi) diperkecil di browser sebelum dikirim: sisi terpanjang maksimal 2000 px, disimpan sebagai WebP, dan data EXIF (termasuk lokasi GPS dari HP) dibuang. Foto HP sampai 40 MB bisa langsung dipilih. GIF dikirim apa adanya (maksimal 5 MB) supaya animasinya tetap.
+
 Draf bisa dilihat dulu persis seperti di situs lewat tombol **Pratinjau** di editor (`/pratinjau/<id>`). Halaman ini hanya terbuka untuk admin yang sudah masuk, tidak diindeks, dan selalu menampilkan versi tersimpan terakhir.
 
 Tulisan tidak hilang begitu saja: CMS bertanya dulu sebelum menutup tab atau pindah halaman kalau ada perubahan yang belum disimpan, dan judul, ringkasan, serta isi catatan (juga coretan baru) disimpan otomatis di browser saat mengetik. Saat halaman dibuka lagi, CMS menawarkan **Pulihkan** atau **Buang**. Simpanan di browser dihapus setelah berhasil disimpan dan saat keluar dari CMS.
