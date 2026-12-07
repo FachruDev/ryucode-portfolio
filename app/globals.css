@@ -254,6 +254,11 @@ label[for] {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
+/* An email address has no spaces to break at; without this a long one widens every page on phones. */
+.footer-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .footer-links {
   display: flex;
   flex-wrap: wrap;

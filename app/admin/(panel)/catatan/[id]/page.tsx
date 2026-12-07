@@ -28,9 +28,13 @@ export default async function EditEntryPage({ params, searchParams }: PageProps<
           <h1 className="cms-title">Sunting catatan</h1>
         </div>
         <div className="cms-actions">
-          {entry.status === "terbit" && (
+          {entry.status === "terbit" ? (
             <a className="cms-btn quiet" href={`/jurnal/${entry.slug}`} target="_blank" rel="noopener noreferrer">
               Lihat di situs
+            </a>
+          ) : (
+            <a className="cms-btn quiet" href={`/pratinjau/${entry.id}`} target="_blank" rel="noopener noreferrer">
+              Pratinjau
             </a>
           )}
           <DeleteEntryButton id={entry.id} title={entry.title} />

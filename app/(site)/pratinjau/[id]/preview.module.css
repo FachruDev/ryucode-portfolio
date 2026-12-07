@@ -1,0 +1,55 @@
+/* Sits over the page bottom so the reading layout above stays exactly as published. */
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 30;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--base);
+  font-size: 13px;
+}
+.bar p {
+  margin: 0;
+}
+/* Keeps the footer clear of the bar at the end of the page. */
+.spacer {
+  height: 72px;
+}
+.back {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--base);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.back:hover {
+  background: color-mix(in oklab, var(--base) 85%, var(--ink));
+}
+.back:focus-visible {
+  outline: 2px solid var(--base);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .bar {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    border-radius: 16px;
+  }
+  .bar p {
+    flex: 1;
+  }
+}
