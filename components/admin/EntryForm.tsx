@@ -1,12 +1,15 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { Cover } from "@/components/covers/Cover";
 import { saveEntry } from "@/lib/cms/entry-actions";
 import { initialFormState } from "@/lib/cms/form-state";
 import { DESK_SLOTS, KINDS, STATUSES, type CoverPattern, type Kind, type ProjectFacts, type Status } from "@/lib/journal/types";
 import { ColorField } from "./ColorField";
 import { CoverPicker } from "./CoverPicker";
+import { DraftBanner } from "./DraftBanner";
+import { useLocalDraft } from "./hooks/useLocalDraft";
+import { useUnsavedGuard } from "./hooks/useUnsavedGuard";
 import { RichEditor } from "./editor/RichEditor";
 import { ImageUpload } from "./ImageUpload";
 
@@ -37,9 +40,13 @@ function slugify(text: string) {
     .slice(0, 80);
 }
 
-/** `imageBase` is the public URL of our bucket, used by the editor to refuse foreign images. */
-export function EntryForm({ initial, imageBase }: { initial: EntryFormValues; imageBase: string }) {
+/**
+ * `imageBase` is the public URL of our bucket, used by the editor to refuse foreign images.
+ * `justCreated` is set on the first visit after a new entry was saved: its local draft is done.
+ */
+export function EntryForm({ initial, imageBase, justCreated }: { initial: EntryFormValues; imageBase: string; justCreated?: boolean }) {
   const [state, action, pending] = useActionState(saveEntry, initialFormState);
+  const form = useRef<HTMLFormElement>(null);
   const [title, setTitle] = useState(initial.title);
   const [slug, setSlug] = useState(initial.slug);
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.id));
@@ -49,8 +56,57 @@ export function EntryForm({ initial, imageBase }: { initial: EntryFormValues; im
   const [coverImage, setCoverImage] = useState(initial.coverImage);
   const errors = state.errors ?? {};
 
+  // Text restored from this browser's autosave goes into the uncontrolled fields; bumping the key
+  // remounts them with it.
+  const [restored, setRestored] = useState<Record<string, string> | null>(null);
+  const [restoreKey, setRestoreKey] = useState(0);
+  const { recovered, forget, dismiss } = useLocalDraft(`entry:${initial.id || "baru"}`, form, ["title", "excerpt", "body"], {
+    title: initial.title,
+    excerpt: initial.excerpt,
+    body: initial.body,
+  });
+  useUnsavedGuard(form, state.ok ? state : null);
+
+  // A save that reached the server makes the local copy unnecessary. A new entry redirects on save,
+  // so its draft is dropped on the first visit to the created entry instead.
+  useEffect(() => {
+    if (state.ok) forget();
+  }, [state, forget]);
+  useEffect(() => {
+    if (!justCreated) return;
+    try {
+      window.localStorage.removeItem("ryucode:draft:entry:baru");
+    } catch {
+      // Storage unavailable: nothing was saved there either.
+    }
+  }, [justCreated]);
+
+  function restore() {
+    if (!recovered) return;
+    const values = recovered.values;
+    if (values.title !== undefined) {
+      setTitle(values.title);
+      if (!slugTouched) setSlug(slugify(values.title));
+    }
+    setRestored(values);
+    setRestoreKey((k) => k + 1);
+    dismiss();
+  }
+
   return (
+    <>
+      {recovered && (
+        <DraftBanner
+          draft={recovered}
+          onRestore={restore}
+          onDiscard={() => {
+            forget();
+            dismiss();
+          }}
+        />
+      )}
     <form
+      ref={form}
       className="cms-form"
       noValidate
       onSubmit={(event) => {
@@ -115,12 +171,12 @@ export function EntryForm({ initial, imageBase }: { initial: EntryFormValues; im
 
         <div className="cms-field">
           <label htmlFor="excerpt">Ringkasan</label>
-          <textarea id="excerpt" name="excerpt" defaultValue={initial.excerpt} rows={3} style={{ minHeight: 88 }} aria-invalid={!!errors.excerpt} />
+          <textarea key={`excerpt-${restoreKey}`} id="excerpt" name="excerpt" defaultValue={restored?.excerpt ?? initial.excerpt} rows={3} style={{ minHeight: 88 }} aria-invalid={!!errors.excerpt} />
           <p className="cms-hint">Satu atau dua kalimat. Tampil di rak dan di atas isi catatan.</p>
           {errors.excerpt && <p className="cms-error">{errors.excerpt}</p>}
         </div>
 
-        <RichEditor name="body" label="Isi catatan" defaultValue={initial.body} imageBase={imageBase} error={errors.body} />
+        <RichEditor key={`body-${restoreKey}`} name="body" label="Isi catatan" defaultValue={restored?.body ?? initial.body} imageBase={imageBase} error={errors.body} />
 
         {(kind === "dibaca" || kind === "kutipan") && (
           <div className="cms-field">
@@ -211,5 +267,6 @@ export function EntryForm({ initial, imageBase }: { initial: EntryFormValues; im
         </div>
       </div>
     </form>
+    </>
   );
 }

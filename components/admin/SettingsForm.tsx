@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
 import { Cover } from "@/components/covers/Cover";
 import type { Influence, SiteLink } from "@/lib/db/schema";
 import { initialFormState } from "@/lib/cms/form-state";
@@ -8,6 +8,7 @@ import { saveSettings } from "@/lib/cms/settings-actions";
 import { COVERS } from "@/lib/journal/types";
 import type { SiteSettings } from "@/lib/site/defaults";
 import { ColorField } from "./ColorField";
+import { useUnsavedGuard } from "./hooks/useUnsavedGuard";
 import { ImageUpload } from "./ImageUpload";
 
 const TEXT_FIELDS = [
@@ -20,6 +21,8 @@ const TEXT_FIELDS = [
 
 export function SettingsForm({ initial }: { initial: SiteSettings }) {
   const [state, action, pending] = useActionState(saveSettings, initialFormState);
+  const form = useRef<HTMLFormElement>(null);
+  useUnsavedGuard(form, state.ok ? state : null);
   const [portraitColor, setPortraitColor] = useState(initial.portraitColor);
   const [portraitImage, setPortraitImage] = useState(initial.portraitImage ?? "");
   const [links, setLinks] = useState<SiteLink[]>(initial.links);
@@ -32,6 +35,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
 
   return (
     <form
+      ref={form}
       className="cms-form"
       noValidate
       onSubmit={(event) => {

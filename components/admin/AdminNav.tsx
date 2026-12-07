@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
+import { clearLocalDrafts } from "./hooks/useLocalDraft";
 
 const LINKS = [
   { href: "/admin", label: "Catatan", match: (p: string) => p === "/admin" || p.startsWith("/admin/catatan") },
@@ -16,6 +17,8 @@ export function AdminNav({ email }: { email: string }) {
   const router = useRouter();
 
   async function signOut() {
+    // Autosaved text stays in this browser otherwise; on a shared computer it should not.
+    clearLocalDrafts();
     await authClient.signOut();
     router.replace("/admin/masuk");
     router.refresh();

@@ -43,6 +43,7 @@ export default async function EditEntryPage({ params, searchParams }: PageProps<
       )}
       <EntryForm
         imageBase={publicBaseUrl()}
+        justCreated={Boolean(query.disimpan)}
         initial={{
           id: entry.id,
           title: entry.title,

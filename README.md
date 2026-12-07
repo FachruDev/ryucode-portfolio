@@ -38,6 +38,8 @@ Buka `/admin`, masuk, lalu:
 
 Perubahan tampil di situs segera setelah disimpan, tanpa deploy ulang.
 
+Tulisan tidak hilang begitu saja: CMS bertanya dulu sebelum menutup tab atau pindah halaman kalau ada perubahan yang belum disimpan, dan judul, ringkasan, serta isi catatan (juga coretan baru) disimpan otomatis di browser saat mengetik. Saat halaman dibuka lagi, CMS menawarkan **Pulihkan** atau **Buang**. Simpanan di browser dihapus setelah berhasil disimpan dan saat keluar dari CMS.
+
 ## Dibagikan dan ditemukan
 
 - **Gambar bagikan** (1200 × 630) dibuat otomatis: tiap catatan memakai warna, judul, dan sampulnya (foto atau pola dalam pose "bangun"); halaman lain memakai kartu situs dengan rak dari warna catatan. Font ada di `assets/fonts` (OFL).

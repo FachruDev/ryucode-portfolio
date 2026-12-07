@@ -5,6 +5,9 @@ import { deleteNote, saveNote } from "@/lib/cms/note-actions";
 import { initialFormState } from "@/lib/cms/form-state";
 import { NOTE_MAX, STATUSES, type Note, type Status } from "@/lib/journal/types";
 import { ColorField } from "./ColorField";
+import { DraftBanner } from "./DraftBanner";
+import { useLocalDraft } from "./hooks/useLocalDraft";
+import { useUnsavedGuard } from "./hooks/useUnsavedGuard";
 import styles from "./NotesManager.module.css";
 
 type AdminNote = Note & { status: Status };
@@ -31,6 +34,10 @@ export function NotesManager({ notes }: { notes: AdminNote[] }) {
   const box = useRef<HTMLTextAreaElement>(null);
   const errors = state.errors ?? {};
 
+  // Only a new note is autosaved; editing an old one starts from its saved text.
+  const { recovered, forget, dismiss } = useLocalDraft("note:baru", form, ["body", "source"], { body: "", source: "" }, !draft.id);
+  useUnsavedGuard(form, state.ok ? state : null);
+
   // A successful save clears the box for the next note but keeps the color. Checked while
   // rendering, once per action result, instead of in an effect.
   const [handled, setHandled] = useState(state);
@@ -38,6 +45,9 @@ export function NotesManager({ notes }: { notes: AdminNote[] }) {
     setHandled(state);
     if (state.ok) setDraft((d) => ({ ...EMPTY, color: d.color }));
   }
+  useEffect(() => {
+    if (state.ok) forget();
+  }, [state, forget]);
 
   // An empty or too long note sends the cursor straight back to the text box.
   useEffect(() => {
@@ -73,6 +83,19 @@ export function NotesManager({ notes }: { notes: AdminNote[] }) {
 
   return (
     <>
+      {recovered && !draft.id && (
+        <DraftBanner
+          draft={recovered}
+          onRestore={() => {
+            setDraft((d) => ({ ...d, body: recovered.values.body ?? "", source: recovered.values.source ?? "" }));
+            dismiss();
+          }}
+          onDiscard={() => {
+            forget();
+            dismiss();
+          }}
+        />
+      )}
       <form
         ref={form}
         className="cms-card cms-panel"
