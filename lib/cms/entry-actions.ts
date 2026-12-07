@@ -13,7 +13,7 @@ import { fieldErrors, type FormState } from "./form-state";
 
 const FIELDS = [
   "title", "slug", "kind", "status", "date", "color", "cover", "coverImage", "excerpt", "body",
-  "desk", "source", "projectName", "projectYear", "projectRole", "projectStack",
+  "desk", "source", "projectName", "projectYear", "projectRole", "projectStack", "projectUrl", "projectRepo",
 ] as const;
 
 function readForm(formData: FormData) {
@@ -40,7 +40,9 @@ export async function saveEntry(_prev: FormState, formData: FormData): Promise<F
   const previous = id ? await db.select({ slug: entries.slug }).from(entries).where(eq(entries.id, id)).limit(1) : [];
   if (id && !previous.length) return { ok: false, message: "Catatan ini sudah tidak ada." };
 
-  const hasProject = input.kind === "dikerjakan" && (input.projectName || input.projectYear || input.projectRole || input.projectStack);
+  const hasProject =
+    input.kind === "dikerjakan" &&
+    (input.projectName || input.projectYear || input.projectRole || input.projectStack || input.projectUrl || input.projectRepo);
   const values = {
     slug: input.slug,
     title: input.title,
@@ -55,7 +57,14 @@ export async function saveEntry(_prev: FormState, formData: FormData): Promise<F
     desk: input.desk,
     source: input.source,
     project: hasProject
-      ? { name: input.projectName ?? "", year: input.projectYear ?? "", role: input.projectRole ?? "", stack: input.projectStack ?? "" }
+      ? {
+          name: input.projectName ?? "",
+          year: input.projectYear ?? "",
+          role: input.projectRole ?? "",
+          stack: input.projectStack ?? "",
+          ...(input.projectUrl ? { url: input.projectUrl } : {}),
+          ...(input.projectRepo ? { repo: input.projectRepo } : {}),
+        }
       : null,
     updatedAt: new Date(),
   };

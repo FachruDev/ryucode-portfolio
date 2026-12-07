@@ -74,6 +74,22 @@ export function EntryView({ entry, older = null, newer = null, back }: Props) {
               <dd>{entry.project.role}</dd>
               <dt className="mono muted">Teknologi</dt>
               <dd>{entry.project.stack}</dd>
+              {isHttps(entry.project.url) && (
+                <>
+                  <dt className="mono muted">Demo</dt>
+                  <dd>
+                    <ProjectLink href={entry.project.url} />
+                  </dd>
+                </>
+              )}
+              {isHttps(entry.project.repo) && (
+                <>
+                  <dt className="mono muted">Kode</dt>
+                  <dd>
+                    <ProjectLink href={entry.project.repo} />
+                  </dd>
+                </>
+              )}
             </dl>
           )}
         </article>
@@ -93,6 +109,21 @@ export function EntryView({ entry, older = null, newer = null, back }: Props) {
         )}
       </div>
     </PageTransition>
+  );
+}
+
+// Checked again at render: a row written outside the CMS form never turns into a javascript: link.
+function isHttps(href: string | undefined): href is string {
+  return Boolean(href?.startsWith("https://"));
+}
+
+/** Shows the address itself (without https://) so readers know where the link goes before they click. */
+function ProjectLink({ href }: { href: string }) {
+  return (
+    <a href={href} className={styles.factLink} rel="noopener">
+      {href.replace(/^https:\/\//, "").replace(/\/$/, "")}
+      <span aria-hidden="true"> ↗</span>
+    </a>
   );
 }
 

@@ -22,6 +22,14 @@ export const slugSchema = z
   .max(80, "Slug maksimal 80 karakter.")
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug hanya huruf kecil, angka, dan tanda hubung.");
 
+/** A project link shown to readers: https only, so no javascript: or plain-http targets. */
+const projectLink = z
+  .string()
+  .trim()
+  .max(300, "Tautan maksimal 300 karakter.")
+  .refine((value) => value === "" || /^https:\/\/[^\s]+$/.test(value), "Tautan harus diawali https://")
+  .transform((value) => value || null);
+
 /** Only images we uploaded ourselves (or none). Keeps arbitrary hosts out of <img src>. */
 export function storageUrlSchema(publicBase: string) {
   return z
@@ -58,6 +66,8 @@ export function entryFormSchema(publicBase: string) {
     projectYear: optionalText(20),
     projectRole: optionalText(120),
     projectStack: optionalText(200),
+    projectUrl: projectLink,
+    projectRepo: projectLink,
   });
 }
 

@@ -15,7 +15,8 @@ export const DESK_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export type Kind = keyof typeof KINDS;
 export type CoverPattern = (typeof COVERS)[number];
 export type Status = keyof typeof STATUSES;
-export type ProjectFacts = { name: string; year: string; role: string; stack: string };
+/** `url` is the live site or demo, `repo` the source code. Both optional; older rows have neither. */
+export type ProjectFacts = { name: string; year: string; role: string; stack: string; url?: string; repo?: string };
 
 /** What the public site needs to show an entry. */
 export type Entry = {

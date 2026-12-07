@@ -4,7 +4,8 @@ export const entryKind = pgEnum("entry_kind", ["dikerjakan", "dibaca", "kutipan"
 export const entryStatus = pgEnum("entry_status", ["draf", "terbit"]);
 export const coverPattern = pgEnum("cover_pattern", ["matahari", "lengkung", "garis", "terbit", "titik", "blok", "cincin"]);
 
-export type ProjectFacts = { name: string; year: string; role: string; stack: string };
+/** `url` is the live site or demo, `repo` the source code. Both optional; older rows have neither. */
+export type ProjectFacts = { name: string; year: string; role: string; stack: string; url?: string; repo?: string };
 
 export const entries = pgTable(
   "entries",

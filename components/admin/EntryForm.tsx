@@ -202,6 +202,18 @@ export function EntryForm({ initial, imageBase, justCreated }: { initial: EntryF
                   <input id={name} name={name} type="text" defaultValue={value ?? ""} />
                 </div>
               ))}
+              {(
+                [
+                  ["projectUrl", "Tautan demo atau situs", initial.project?.url],
+                  ["projectRepo", "Tautan kode", initial.project?.repo],
+                ] as const
+              ).map(([name, label, value]) => (
+                <div className="cms-field" key={name}>
+                  <label htmlFor={name}>{label}</label>
+                  <input id={name} name={name} type="url" inputMode="url" placeholder="https://" defaultValue={value ?? ""} aria-invalid={!!errors[name]} />
+                  {errors[name] && <p className="cms-error">{errors[name]}</p>}
+                </div>
+              ))}
             </div>
           </fieldset>
         )}

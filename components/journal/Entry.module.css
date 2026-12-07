@@ -97,6 +97,17 @@
 }
 .facts dd {
   font-size: 17px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.factLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.factLink:hover {
+  text-decoration-thickness: 2px;
 }
 
 .next {
