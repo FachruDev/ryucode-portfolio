@@ -36,6 +36,19 @@ export type Entry = {
 
 export type EntryWithBody = Entry & { body: string };
 
+export const NOTE_MAX = 800;
+
+/** A coretan on the board: a short note or quote, newest first, no page of its own. */
+export type Note = {
+  id: string;
+  body: string;
+  /** Who said it, when the note is a quote. */
+  source: string | null;
+  color: string;
+  /** ISO timestamp. */
+  createdAt: string;
+};
+
 export function formatDate(date: string | null) {
   if (!date) return "[tanggal]";
   const [y, m, d] = date.slice(0, 10).split("-");

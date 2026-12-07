@@ -1,0 +1,44 @@
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+}
+.count[data-warn="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: start;
+  padding: 14px 0 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 6px solid var(--note);
+}
+.note p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.actions {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .note {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+  }
+  .actions {
+    grid-column: auto;
+  }
+}

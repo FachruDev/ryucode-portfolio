@@ -48,6 +48,22 @@ export const siteSettings = pgTable("site_settings", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Coretan: short notes and quotes that live on the board, not the shelf. No page of their own. */
+export const notes = pgTable(
+  "notes",
+  {
+    id: text("id").primaryKey(),
+    body: text("body").notNull(),
+    /** Who said it, when the note is a quote. */
+    source: text("source"),
+    color: text("color").notNull(),
+    status: entryStatus("status").notNull().default("terbit"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("notes_status_created_idx").on(t.status, t.createdAt)],
+);
+
 export const media = pgTable("media", {
   id: text("id").primaryKey(),
   key: text("key").notNull(),

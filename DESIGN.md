@@ -11,6 +11,7 @@ Design read: portfolio pribadi dan jurnal untuk pembaca yang datang untuk meliha
 | Warna latar = warna isi dicampur 22% (gelap) atau 16% (terang) ke warna dasar | Isi yang memberi warna, bukan merek. Campuran dibatasi supaya teks tinta dan teks redup tetap lolos WCAG AA di semua warna (terendah 4.94:1). |
 | Teks tidak pernah memakai warna isi | Warna isi hanya untuk bidang dan bentuk. Teks di atas sampul memilih tinta gelap atau terang yang kontrasnya lebih tinggi (`inkOn`). |
 | Banyak warna di satu halaman | Bukan palet bebas: setiap warna milik satu catatan dan selalu muncul bersama labelnya. Antarmuka sendiri hanya dua tinta netral. |
+| Rak untuk yang selesai, papan untuk yang sekilas | Proyek, bacaan, dan pendapat panjang berdiri di rak sebagai benda. Coretan pendek ditempel di papan di bawah rak sebagai kartu, supaya catatan harian tidak menenggelamkan karya di rak. |
 | Beranda sebagai meja, jurnal sebagai rak | Isi utama situs adalah benda yang selesai dikerjakan dan dibaca. Meja dan rak menyusunnya sebagai benda, bukan sebagai daftar. Ini motif identitasnya. |
 | Kolase meja dengan ukuran berbeda | Ukuran mengikuti posisi pilihan penulis (`meta.desk`), bukan template grid. Slot 1 untuk karya yang paling ingin ditunjukkan. |
 | Sampul geometris dari satu warna | Polanya dipilih penulis, warnanya dari catatan. Tanpa foto, pola berdiri sendiri. |
@@ -31,6 +32,7 @@ Sebagian besar situs bekerja seperti rak: benda bereaksi saat disentuh, seperti 
 | Sampul (SVG, 7 pola) | Bangun saat hover, fokus, atau aktif: matahari naik, pintu terbuka, cincin berputar, dan seterusnya. Setiap pola adalah tumpukan lapisan: tekstur (boleh terpotong), pita (merentang ke lebar sampul), dan figur (selalu utuh), sehingga sampul lebar maupun tegak tidak memotong motif. Dengan foto, foto kembali berwarna saat sampul bangun, dan garis serta titik menyingkir supaya foto terlihat. | Membuat setiap catatan terasa hidup tanpa animasi yang berjalan sendiri. |
 | Punggung buku di rak | Ditarik 28 px; tutup kotak terangkat, pita buku merenggang, tali buku catatan bergeser ke samping; tetangga condong 1°, tidak sampai menimpa buku sebelah | Bentuk dan gerak menandai jenis catatan sebelum labelnya terbaca. |
 | Potret dan sampul catatan | Lapisan bergeser beberapa piksel mengikuti kursor (`PointerTilt`) | Satu titik fokus per halaman yang terasa bisa disentuh. |
+| Kartu coretan di papan | Ditempel miring sedikit (tetap per coretan); saat disentuh tegak, terangkat, pinnya membesar, dan warna halaman ikut kartu | Papan terasa ditempel tangan, dan pin yang sama dengan kartu kutipan di rak mengikat keduanya. |
 | Wordmark di footer | Huruf yang ditunjuk terangkat, tetangganya condong | Mengulang motif rak di bagian paling bawah setiap halaman. |
 | CMS | Pilihan pola dan pratinjau sampul ikut bergerak saat disentuh. Editor isi memakai tipografi halaman catatan dan hanya menawarkan format yang bisa ditampilkan halaman itu. | Penulis melihat benda yang sama dengan yang dilihat pembaca. |
 

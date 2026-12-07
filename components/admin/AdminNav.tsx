@@ -6,6 +6,7 @@ import { authClient } from "@/lib/auth/client";
 
 const LINKS = [
   { href: "/admin", label: "Catatan", match: (p: string) => p === "/admin" || p.startsWith("/admin/catatan") },
+  { href: "/admin/coretan", label: "Coretan", match: (p: string) => p.startsWith("/admin/coretan") },
   { href: "/admin/pengaturan", label: "Pengaturan", match: (p: string) => p.startsWith("/admin/pengaturan") },
   { href: "/admin/akun", label: "Akun", match: (p: string) => p.startsWith("/admin/akun") },
 ];

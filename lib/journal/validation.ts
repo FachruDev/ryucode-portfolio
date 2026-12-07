@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COVERS, KINDS, STATUSES } from "./types";
+import { COVERS, KINDS, NOTE_MAX, STATUSES } from "./types";
 
 const optionalText = (max: number) =>
   z
@@ -103,3 +103,10 @@ export function settingsFormSchema(publicBase: string) {
 }
 
 export type SettingsFormInput = z.infer<ReturnType<typeof settingsFormSchema>>;
+
+export const noteFormSchema = z.object({
+  body: z.string().trim().min(1, "Tulis sesuatu dulu.").max(NOTE_MAX, `Coretan maksimal ${NOTE_MAX} karakter. Yang lebih panjang lebih cocok jadi catatan di rak.`),
+  source: optionalText(120),
+  color: hexColor,
+  status: z.enum(Object.keys(STATUSES) as [keyof typeof STATUSES, ...(keyof typeof STATUSES)[]]),
+});
